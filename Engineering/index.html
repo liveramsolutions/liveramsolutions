@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Master Engineering Calculator</title>
+    <link rel="stylesheet" href="../universalCSS/version.css" />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Created By Mark Livera 2026 -->
+  </head>
+  <body>
+    <div class="container">
+      <h1>📐 LB's Engineering Calculator</h1>
+
+      <!-- Step 1: Select Calculation Dropdown -->
+      <div class="group">
+        <label for="calcSelect">Select Calculation:</label>
+        <select id="calcSelect" onchange="updateInputs()">
+          <optgroup label="Cross-Disciplinary">
+            <option value="unit_conv">
+              Unit Conversion: Imperial to Metric
+            </option>
+            <option value="vector_mech">
+              Vector Mechanics: 2D Force Components
+            </option>
+            <option value="stats">
+              Basic Statistics: Mean & Variance (3 Numbers)
+            </option>
+          </optgroup>
+          <optgroup label="Structural & Mechanical">
+            <option value="stress" selected>Stress (σ = F / A)</option>
+            <option value="hooke">Hooke's Law (F = kx)</option>
+            <option value="fos">Factor of Safety (FoS)</option>
+            <option value="beam_bending">
+              Beam Bending: Max Stress (σ = My / I)
+            </option>
+          </optgroup>
+          <optgroup label="Electrical Engineering">
+            <option value="ohm">Ohm's Law (V = I * R)</option>
+            <option value="power">Electrical Power (P = V * I)</option>
+            <option value="kirchhoff">
+              Kirchhoff's Voltage Law: 3-Resistor Loop
+            </option>
+            <option value="impedance">
+              Impedance Matching: Max Power Transfer
+            </option>
+          </optgroup>
+          <optgroup label="Fluid & Thermal">
+            <option value="reynolds">Reynolds Number (Re = ρvD / μ)</option>
+            <option value="bernoulli">
+              Bernoulli's Eq: Exit Velocity (v = √(2gh))
+            </option>
+            <option value="ideal_gas">Ideal Gas Law (P = nRT / V)</option>
+            <option value="heat_cond">
+              Heat Conduction Rate (q = kAΔT / d)
+            </option>
+          </optgroup>
+          <optgroup label="Civil & Environmental">
+            <option value="static_eq">
+              Static Equilibrium: Moment Balance
+            </option>
+            <option value="hyd_head">
+              Hydraulic Head Loss (Darcy-Weisbach variant)
+            </option>
+            <option value="soil_bearing">
+              Soil Bearing Capacity (q = Q / A)
+            </option>
+            <option value="mass_balance">
+              Mass Balance (C_out = (Q1•C1 + Q2•C2) / Q_out)
+            </option>
+          </optgroup>
+        </select>
+      </div>
+
+      <!-- Step 2: Dynamic Input Fields -->
+      <div class="inputs-panel" id="inputsContainer">
+        <!-- Inputs injected dynamically here -->
+      </div>
+
+      <!-- Step 3: Automated Output Display -->
+      <div class="result-panel" id="resultContainer">
+        Result: Enter variables above
+      </div>
+
+      <!-- Step 4: Utility Controls -->
+      <div class="action-buttons">
+        <button class="btn btn-primary" onclick="clearInputs()">
+          Clear Form
+        </button>
+        <button class="btn btn-success" onclick="exportToCSV()">
+          Export Data (CSV)
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+    <div class="app-version">v2026.06A</div>
+  </body>
+</html>
