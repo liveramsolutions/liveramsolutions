@@ -45,8 +45,14 @@ header h1 {
 }
 
 header p {
-  color:  #e02b1e;
-  font-size: 1.25rem;
+  display: inline-block;
+  background: #fff8e7;
+  color: #b42318;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 2px solid #d4ea10;
 }
 
 .card {
