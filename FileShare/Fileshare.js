@@ -18,7 +18,62 @@ const ACK_INTERVAL = 16;
 const TRANSFER_TIMEOUT = 30000;
 
 // Initialise PeerJS using their public cloud infrastructure
-const peer = new Peer(customId);
+const TURN_WORKER_URL = "https://nexusdrop-turn.livera-ma.workers.dev/";
+
+let peer = null;
+let peerReady = null;
+
+async function getIceServers() {
+  const fallback = [{ urls: "stun:stun.cloudflare.com:3478" }];
+
+  try {
+    const response = await fetch(TURN_WORKER_URL);
+    if (!response.ok) return fallback;
+    const data = await response.json();
+    return Array.isArray(data.iceServers) ? data.iceServers : fallback;
+  } catch (error) {
+    return fallback;
+  }
+}
+
+function initPeer() {
+  peerReady = getIceServers().then((iceServers) => {
+    peer = new Peer(customId, { config: { iceServers } });
+
+    peer.on("open", (id) => {
+      document.getElementById("myIdDisplay").innerText = id;
+      document.getElementById("pairingCodeDisplay").innerText = pairingCode;
+      document.getElementById("log").innerText =
+        "Ready. Share your Key or enter one above.";
+    });
+
+    peer.on("connection", (incomingConn) => {
+      conn = incomingConn;
+      setupConnectionListeners();
+
+      conn.on("open", () => {
+        document.getElementById("log").innerText =
+          "Connection received. Authenticating...";
+        startAuthentication();
+      });
+    });
+
+    peer.on("error", (err) => {
+      document.getElementById("log").innerText =
+        err.type === "peer-unavailable"
+          ? "Device not found. Check the key."
+          : `Network error: ${err.type}`;
+    });
+
+    peer.on("disconnected", () => {
+      document.getElementById("log").innerText =
+        "Signalling lost. Reconnecting...";
+      peer.reconnect();
+    });
+  });
+}
+
+initPeer();
 let conn = null;
 
 let outgoingTransfer = null;
@@ -112,28 +167,9 @@ const cancelTransferButton = document.getElementById("cancelTransferButton");
 
 cancelTransferButton.addEventListener("click", cancelTransfer);
 
-// Display assigned key when registration completes
-peer.on("open", (id) => {
-  document.getElementById("myIdDisplay").innerText = id;
-  document.getElementById("pairingCodeDisplay").innerText = pairingCode;
-  document.getElementById("log").innerText =
-    "Ready. Share your Key or enter one above.";
-});
-
-// Catch incoming system connection requests
-peer.on("connection", (incomingConn) => {
-  conn = incomingConn;
-  setupConnectionListeners();
-
-  conn.on("open", () => {
-    document.getElementById("log").innerText =
-      "Connection received. Authenticating...";
-    startAuthentication();
-  });
-});
-
 // Trigger manual connection outward
-function connectToPeer() {
+async function connectToPeer() {
+  await peerReady;
   const targetId = document.getElementById("targetIdInput").value.trim();
 
   if (!targetId) return alert("Please type a valid Key");
