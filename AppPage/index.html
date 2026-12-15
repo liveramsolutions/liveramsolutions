@@ -12,196 +12,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
   <link rel="android-chrome-192x192.png" sizes="192x192" href="android-chrome-192x192.png">
   
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      }
-
-      body {
-        font-family: "Noto Sans", sans-serif;
-        color: white;
-        text-align: center;
-        background: #1a1a1a url("weic2319a.jpg") no-repeat center center fixed;
-        background-size: cover;
-      }
-
-      .header {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background: rgba(0,0,0,0.8);
-  padding: 15px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  z-index: 9999;
-}
-
-.header h2 {
-  color: #ffd700;
-}
-
-.btn {
-  padding: 10px 20px;
-  border-radius: 25px;
-  background: #004aad;
-  color: #ffd700;
-  border: none;
-  cursor: pointer;
-  font-weight: bold;
-  transition: 0.3s;
-}
-
-.btn:hover {
-  background: #0066ff;
-}
-
-.page {
-  width: 100%;
-  height: 100vh;
-  position: relative;
-}
-
-      .stars {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        overflow: hidden;
-        z-index: 0;
-      }
-
-      .star {
-        position: absolute;
-        border-radius: 50%;
-        opacity: 0;
-        filter: blur(2px);
-        animation: twinkle linear forwards;
-        box-shadow:
-          0 0 8px currentColor,
-          0 0 16px currentColor,
-          0 0 24px currentColor,
-          0 0 40px currentColor;
-      }
-
-      @keyframes twinkle {
-        0% {
-          opacity: 0;
-          transform: scale(0.5);
-        }
-
-        20% {
-          opacity: 1;
-          transform: scale(1.3);
-        }
-
-        80% {
-          opacity: 1;
-          transform: scale(1);
-        }
-
-        100% {
-          opacity: 0;
-          transform: scale(0.7);
-        }
-      }
-
-      .apps {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        height: calc(100vh - 60px);
-        margin-top: 60px;
-        overflow-y: auto;
-        overflow-x: hidden;
-        padding: 40px 20px;
-      }
-
-      .apps h1 {
-        font-size: 2.8rem;
-        margin-bottom: 40px;
-        color: #ffd700;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 20px;
-        max-width: 1280px;
-        margin: 0 auto;
-        padding-bottom: 40px;
-      }
-
-      .card {
-        background: rgba(0, 0, 0, 0.8);
-        padding: 15px 15px;
-        border-radius: 15px;
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
-        transition: transform 0.3s;
-        min-height: 240px;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .card:hover {
-        transform: translateY(-8px);
-      }
-
-      .card h3 {
-        margin-bottom: 15px;
-        color: #3bad06;
-      }
-
-      .card-header-blue {
-        color: #66ccff !important;
-      }
-
-      .card-header-gold {
-        color: #ffd700 !important;
-      }
-
-      .card-header-purple {
-        color: #cc99ff !important;
-      }
-
-      .card-header-red {
-        color: #ff6666 !important;
-      }
-
-      .card p {
-        font-size: 1rem;
-        color: #ddd;
-      }
-
-      .card-link {
-        text-decoration: none;
-        color: inherit;
-        display: block;
-      }
-
-      @media (max-width: 768px) {
-        .apps {
-          padding: 30px 20px;
-        }
-
-        .apps h1 {
-          font-size: 2.2rem;
-          line-height: 1.2;
-          margin-bottom: 30px;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="app.css">
   </head>
  
   
@@ -216,49 +27,49 @@
       <div class="stars"></div>
 
       <div class="grid">
-      <a href="/Timer 1/" class="card-link" target="_blank" rel="noopener">
+      <a href="/Timer 1/" class="card-link" data-type="business" target="_blank" rel="noopener">
       <div class="card">
-        <h3 class="card-header-blue">🕒 Event & Test Single Timer</h3>
+        <h3>🕒 Event & Test Single Timer</h3>
         <p>Track time with ease using our online timer perfect for School SAC's with provisions.</p>
       </div>
       </a>
 
-      <a href="/BasicHandicap/" class="card-link" target="_blank" rel="noopener">
+      <a href="/BasicHandicap/" class="card-link" data-type="game" target="_blank" rel="noopener">
       <div class="card">
         <h3>⛳ Golf Handicap Calculator</h3>
         <p>Enter your round scores and start calculating your handicap. Simplified for casual golfers based on WHS.</p>
       </div>
       </a>
 
-      <a href="/River/" class="card-link" target="_blank" rel="noopener">
+      <a href="/River/" class="card-link" data-type="game" target="_blank" rel="noopener">
       <div class="card">
         <h3>♠️ Up and Down the River</h3>
         <p>Playing up and down the river (Oh Hell!) use this page to keep track of scores.</p>
       </div>
       </a>
 
-      <a href="/HotWater/" class="card-link" target="_blank" rel="noopener">
+      <a href="/HotWater/" class="card-link" data-type="calc" target="_blank" rel="noopener">
             <div class="card">
               <h3>🔥 Hot Water</h3>
               <p>About to replace your gas hot water system, see what having to convert to electric will really cost you.</p>
             </div>
           </a>
 
-        <a href="/Darts/" class="card-link" target="_blank" rel="noopener">
+        <a href="/Darts/" class="card-link" data-type="game" target="_blank" rel="noopener">
             <div class="card">
               <h3>🎯 Dart Scorer</h3>
               <p>2 Player 501 Dart scorer with checkout suggestions.</p>
             </div>
           </a>
 
-          <a href="/DiceRoller/" class="card-link" target="_blank" rel="noopener">
+          <a href="/DiceRoller/" class="card-link" data-type="game" target="_blank" rel="noopener">
             <div class="card">
               <h3>🎲🎲 Dice Roller</h3>
               <p>Trying to play and lost the dice? Use virtual dice for your games.</p>
             </div>
           </a>
 
-          <a href="/PW%20Gen/" class="card-link" target="_blank" rel="noopener">
+          <a href="/PW%20Gen/" class="card-link" data-type="business" target="_blank" rel="noopener">
             <div class="card">
               <h3>🔐 Password Generator</h3>
               <p>Generate strong and secure passwords in seconds.</p>
@@ -266,7 +77,7 @@
           </a>
 
           <a
-            href="/Vent%20It/" class="card-link" target="_blank" rel="noopener">
+            href="/Vent%20It/" class="card-link" data-type="special" target="_blank" rel="noopener">
             <div class="card">
               <h3>😩 Vent It!</h3>
               <p>
@@ -279,6 +90,7 @@
           <a
             href="/Golf%20Card/"
             class="card-link"
+            data-type="game"
             target="_blank"
             rel="noopener"
           >
@@ -291,7 +103,7 @@
             </div>
           </a>
 
-          <a href="/RunTime/" class="card-link" target="_blank" rel="noopener">
+          <a href="/RunTime/" class="card-link" data-type="special" target="_blank" rel="noopener">
             <div class="card">
               <h3>🪫 RC Battery run time</h3>
               <p>
@@ -300,7 +112,7 @@
             </div>
           </a>
 
-          <a href="/JSONCon/" class="card-link" target="_blank" rel="noopener">
+          <a href="/JSONCon/" class="card-link" data-type="business" target="_blank" rel="noopener">
             <div class="card">
               <h3>💾 JSON to/from CSV</h3>
               <p>Convert JSON data to CSV files and back to JSON.</p>
@@ -310,6 +122,7 @@
           <a
             href="/PDF%20Mixer/"
             class="card-link"
+            data-type="business"
             target="_blank"
             rel="noopener"
           >
@@ -321,7 +134,7 @@
             </div>
           </a>
 
-          <a href="/SOS/" class="card-link" target="_blank" rel="noopener">
+          <a href="/SOS/" class="card-link" data-type="game" target="_blank" rel="noopener">
             <div class="card">
               <h3>🆘 SOS Midnight</h3>
               <p>
@@ -331,7 +144,7 @@
             </div>
           </a>
 
-          <a href="/Cubic/" class="card-link" target="_blank" rel="noopener">
+          <a href="/Cubic/" class="card-link" data-type="calc" target="_blank" rel="noopener">
             <div class="card">
               <h3>📱 Cubic Weight Calc</h3>
               <p>Calculate the cubic weight of items for various shipping
@@ -340,14 +153,63 @@
             </div>
           </a>
           
-          <a href="/ColourPicker/" class="card-link" target="_blank" rel="noopener">
+          <a href="/ColourPicker/" class="card-link" data-type="special" target="_blank" rel="noopener">
             <div class="card">
-            <h3 class="card-header-purple">🎨 Colour Picker</h3>
+            <h3>🎨 Colour Picker</h3>
             <p>View, select and copy colour codes for coding or design projects.</p>
       </div>
       </a>
 
-          <a href="/ComingSoon/" class="card-link" target="_blank" rel="noopener">
+          <a href="/Engineering/" class="card-link" data-type="calc" target="_blank" rel="noopener">
+            <div class="card">
+              <h3>📐 LB's Calculator</h3>
+              <p>Calculator for a variety of engineering and mathematical calculations.</p>
+            </div>
+          </a>
+
+          <a href="/BizCalc/" class="card-link" data-type="calc business" target="_blank" rel="noopener">
+            <div class="card">
+              <h3>💵 Price and cost calculators</h3>
+              <p>GST/VAT, Margin and Discount calculators for quick cost checking</p>
+            </div>
+          </a>
+
+          <a href="/Scrabble/" class="card-link" data-type="game" target="_blank" rel="noopener">
+            <div class="card">
+              <h3>🔠 Scrabble Scorer</h3>
+              <p>2-4 Player Scrabble Score card, with leader and running totals.</p>
+            </div>
+          </a>
+
+          <a href="/Reversi/" class="card-link" data-type="game" target="_blank" rel="noopener">
+            <div class="card">
+              <h3>⚪⚫⚪ Reversi</h3>
+              <p>Play the classic Reversi game with a friend or against the computer.</p>
+            </div>
+          </a>
+
+          <a href="/FileShare/" class="card-link" data-type="business" target="_blank" rel="noopener">
+            <div class="card">
+              <h3>🗄️ NexusDrop</h3>
+              <p>Share and transfer files with friends and colleagues any device to any device, no logins, no tracking, serverless.</p>
+            </div>
+          </a>
+
+          <a href="/TripPlanner/" class="card-link" data-type="travel" target="_blank" rel="noopener">
+            <div class="card">
+              <h3>🗺️ Trip Planner</h3>
+              <p>Plan and visualize your holidays with our easy-to-use trip planner.</p>
+            </div>
+          </a>
+
+          <a href="/KrisKringle/" class="card-link" data-type="special" target="_blank" rel="noopener">
+            <div class="card">
+              <h3>🎅 Kris Kringle</h3>
+              <p>Add people and manage the gift exchange, create cross groups for specific needs, email/message the participants their KK Partner.</p>
+            </div>
+          </a>
+
+          <a href="/ComingSoon/" class="card-link" data-type="all" target="_blank" rel="noopener">
             <div class="card">
               <h3>➕ More Coming Soon</h3>
               <p>New tools and solutions to help you do more online.</p>
@@ -355,45 +217,10 @@
           </a>
 
         </div>
-      </main>
     </div>
+</main>
 
 
-    <script>
-      const starsContainer = document.querySelector(".stars");
-
-      function createStar() {
-        const star = document.createElement("div");
-        star.classList.add("star");
-
-        star.style.top = Math.random() * 100 + "%";
-        star.style.left = Math.random() * 100 + "%";
-
-        const size = Math.random() * 3 + 2;
-        star.style.width = size + "px";
-        star.style.height = size + "px";
-
-        const colors = ["#ffffff", "#ffe066", "#99ccff", "#ff99ff", "#aaffaa"];
-        const chosenColor = colors[Math.floor(Math.random() * colors.length)];
-        star.style.background = chosenColor;
-        star.style.color = chosenColor;
-
-        const duration = Math.random() * 5 + 3;
-        const delay = Math.random() * 5;
-        star.style.animationDuration = duration + "s";
-        star.style.animationDelay = delay + "s";
-
-        starsContainer.appendChild(star);
-
-        setTimeout(
-          () => {
-            star.remove();
-          },
-          (duration + delay) * 1000,
-        );
-      }
-
-      setInterval(createStar, 150);
-    </script>
+    <script src="app.js"></script>
   </body>
 </html>
