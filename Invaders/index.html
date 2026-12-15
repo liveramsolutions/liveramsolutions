@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invaders - Retro Arcade Edition</title>
+  <!-- Re-Created By Mark Livera 2026 -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../universalCSS/version.css">
+</head>
+<body>
+  <div class="console-wrapper">
+    <header class="console-header">
+      <h1>INVADERS</h1>
+      <span class="subtitle">CLASSIC 2600 STYLE TRIBUTE</span>
+    </header>
+
+    <div class="tv-bezel">
+      <div class="crt-overlay"></div>
+      <canvas id="gameCanvas" width="640" height="520"></canvas>
+    </div>
+
+    <aside class="atari-switch-panel">
+      <div class="switch-group">
+        <label for="screenModeSelect">SCREEN VARIANT</label>
+        <select id="screenModeSelect">
+          <option value="classic">1: Classic (4:3 / 3 Shields)</option>
+          <option value="widescreen">2: Widescreen (16:9 / 5 Shields)</option>
+        </select>
+      </div>
+
+      <div class="switch-group">
+        <label for="gameModeSelect">GAME SELECT (1-16)</label>
+        <select id="gameModeSelect">
+          <option value="1">GAME 01: Standard</option>
+          <option value="2">GAME 02: Moving Shields</option>
+          <option value="3">GAME 03: Zig-Zag Bombs</option>
+          <option value="4">GAME 04: Moving Shields + Zig-Zag</option>
+          <option value="5">GAME 05: Fast Bombs</option>
+          <option value="6">GAME 06: Moving Shields + Fast Bombs</option>
+          <option value="7">GAME 07: Zig-Zag + Fast Bombs</option>
+          <option value="8">GAME 08: Moving + Zig-Zag + Fast</option>
+          <option value="9">GAME 09: Invisible Invaders</option>
+          <option value="10">GAME 10: Invisible + Moving Shields</option>
+          <option value="11">GAME 11: Invisible + Zig-Zag Bombs</option>
+          <option value="12">GAME 12: Invisible + Moving + Zig-Zag</option>
+          <option value="13">GAME 13: Invisible + Fast Bombs</option>
+          <option value="14">GAME 14: Invisible + Moving + Fast</option>
+          <option value="15">GAME 15: Invisible + Zig-Zag + Fast</option>
+          <option value="16">GAME 16: Ultimate Challenge (All)</option>
+        </select>
+      </div>
+
+      <div class="switch-group">
+        <label for="difficultySelect">DIFFICULTY SWITCH</label>
+        <select id="difficultySelect">
+          <option value="B">B (Normal Cannon)</option>
+          <option value="A">A (Wide Cannon - Harder to Dodge)</option>
+        </select>
+      </div>
+
+      <div class="switch-group">
+        <label for="playerModeSelect">PLAYERS</label>
+        <select id="playerModeSelect">
+          <option value="1">1 Player</option>
+          <option value="2">2 Players (Alternating)</option>
+        </select>
+      </div>
+
+      <div class="switch-group">
+        <label for="doubleShotToggle">2-SHOT RESET TRICK</label>
+        <select id="doubleShotToggle">
+          <option value="off">Off (Classic 1 Shot)</option>
+          <option value="on">On (2 Rapid Shots)</option>
+        </select>
+      </div>
+    </aside>
+
+    <aside class="side-right">
+      <div class="button-group">
+        <button id="pauseBtn" class="atari-btn" type="button">PAUSE</button>
+        <button id="soundBtn" class="atari-btn" type="button">SOUND: ON</button>
+        <button id="resetBtn" class="atari-btn reset-btn" type="button">GAME RESET</button>
+      </div>
+
+      <div class="ufo-legend">
+        <span class="ufo-legend-title">MOTHERSHIP</span>
+        <span class="ufo-pill ufo-red">100</span>
+        <span class="ufo-pill ufo-cyan">200</span>
+        <span class="ufo-pill ufo-gold">500</span>
+      </div>
+
+      <footer class="controls-legend">
+        <p><strong>KEYBOARD:</strong> Left / Right Arrows (or A / D) to Move &bull; Spacebar (or Z / Up) to Fire &bull; P to Pause</p>
+        <p><strong>GAMEPAD:</strong> D-pad / Left Stick to Move &bull; A / X / Triggers to Fire &bull; Start to Pause &bull; Back to Reset</p>
+        <p id="gamepadStatus" class="gamepad-status">GAMEPAD: NONE</p>
+        <p class="disclaimer">Non-commercial fan project inspired by classic 1980s console arcade shooters.</p>
+      </footer>
+    </aside>
+
+    <div class="mobile-controls" aria-label="Touch Controls">
+      <button id="btnLeft" class="touch-btn" type="button">LEFT</button>
+      <button id="btnFire" class="touch-btn fire-btn" type="button">FIRE</button>
+      <button id="btnRight" class="touch-btn" type="button">RIGHT</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <div class="app-version">v2026.12A</div>
+</body>
+</html>

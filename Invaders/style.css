@@ -1,0 +1,433 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background-color: #12100e;
+  background-image: radial-gradient(circle at top, #241d18 0%, #0d0b0a 100%);
+  color: #f4e8c1;
+  font-family: "Courier New", Courier, monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 14px;
+}
+
+.console-wrapper {
+  width: 94vw;
+  max-width: 1480px;
+  height: calc(100dvh - 16px);
+  max-height: 100%;
+  background: linear-gradient(180deg, #2b2724 0%, #1b1816 100%);
+  border: 3px solid #4a3520;
+  border-bottom: 6px solid #5c3a1e;
+  border-radius: 10px;
+  padding: 8px 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.console-header {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #d97724;
+  padding-bottom: 4px;
+}
+
+.console-header h1 {
+  font-size: clamp(1.1rem, 2vh, 1.5rem);
+  letter-spacing: 3px;
+  color: #ff9933;
+  text-shadow: 2px 2px 0 #591c00;
+}
+
+.console-header .subtitle {
+  font-size: clamp(0.65rem, 1.2vh, 0.8rem);
+  font-weight: bold;
+  letter-spacing: 1.5px;
+  color: #d6c59a;
+  background: #3b2614;
+  padding: 2px 8px;
+  border: 1px solid #8c5323;
+  border-radius: 3px;
+}
+
+.tv-bezel {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  background: #050505;
+  border: 5px solid #141210;
+  border-radius: 10px;
+  box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.95), 0 0 0 2px #443c35;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: #000000;
+}
+
+.crt-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%,
+    rgba(0, 0, 0, 0.28) 50%
+  );
+  background-size: 100% 4px;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+  z-index: 2;
+}
+
+.atari-switch-panel {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    #4e2e16 0px,
+    #59351a 6px,
+    #452812 12px
+  );
+  border: 2px solid #754724;
+  border-radius: 6px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.switch-group {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.switch-group label {
+  font-size: 0.62rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  color: #f7d9a8;
+  text-shadow: 1px 1px 0 #1f1106;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.switch-group select {
+  width: 100%;
+  background: #1c1917;
+  color: #ffae42;
+  border: 2px solid #8a8178;
+  border-radius: 4px;
+  padding: 3px 4px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: bold;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.switch-group select:focus {
+  outline: none;
+  border-color: #ff9933;
+}
+
+.side-right {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+}
+
+.button-group {
+  display: flex;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.atari-btn {
+  background: linear-gradient(180deg, #b8b0a6 0%, #7d766e 100%);
+  color: #141210;
+  border: 2px solid #3a3530;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 #26221e;
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+  white-space: nowrap;
+}
+
+.atari-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 #26221e;
+}
+
+.reset-btn {
+  background: linear-gradient(180deg, #ff8c24 0%, #c95800 100%);
+  color: #ffffff;
+  border-color: #592200;
+  text-shadow: 1px 1px 0 #471b00;
+}
+
+.ufo-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: bold;
+  color: #b8ab8e;
+}
+
+.ufo-pill {
+  padding: 1px 7px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  background: #12100e;
+}
+
+.ufo-red { color: #e64545; }
+.ufo-cyan { color: #4fc3f7; }
+.ufo-gold { color: #ffd23f; }
+
+.mobile-controls {
+  display: none;
+  flex-shrink: 0;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.touch-btn {
+  flex: 1;
+  padding: 8px;
+  background: #2b2623;
+  color: #f4e8c1;
+  border: 2px solid #6e6359;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: bold;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.touch-btn:active {
+  background: #4a413b;
+}
+
+.fire-btn {
+  background: #8f2414;
+  border-color: #d94e34;
+  color: #ffffff;
+}
+
+.fire-btn:active {
+  background: #bd321c;
+}
+
+.controls-legend {
+  flex: 1 1 100%;
+  padding-top: 3px;
+  border-top: 1px solid #3b342e;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: #b8ab8e;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.controls-legend strong {
+  color: #ff9933;
+}
+
+.gamepad-status {
+  color: #74d680;
+  font-weight: bold;
+}
+
+.controls-legend .disclaimer {
+  font-size: 0.62rem;
+  color: #8c8068;
+}
+
+@media (min-width: 1100px) {
+  .console-wrapper {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: clamp(200px, 15vw, 250px) minmax(0, 1fr) clamp(200px, 15vw, 250px);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas:
+      "head screen right"
+      "left screen right";
+    justify-content: stretch;
+    gap: 10px;
+  }
+
+  .console-header {
+    grid-area: head;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+
+  .console-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .console-header .subtitle {
+    font-size: 0.64rem;
+    letter-spacing: 1px;
+  }
+
+  .tv-bezel {
+    grid-area: screen;
+  }
+
+  .atari-switch-panel {
+    grid-area: left;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .switch-group {
+    flex: 0 0 auto;
+  }
+
+  .switch-group label {
+    font-size: 0.68rem;
+  }
+
+  .switch-group select {
+    font-size: 0.7rem;
+    padding: 5px 4px;
+  }
+
+  .side-right {
+    grid-area: right;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 10px;
+    background: #211d1a;
+    border: 2px solid #3b342e;
+    border-radius: 6px;
+    overflow-y: auto;
+    min-height: 0;
+  }
+
+  .button-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .atari-btn {
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  .ufo-legend {
+    justify-content: space-between;
+  }
+
+  .controls-legend {
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-top: 10px;
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .controls-legend .disclaimer {
+    margin-top: auto;
+  }
+}
+
+@media (max-width: 1024px) {
+  .atari-switch-panel {
+    flex-wrap: wrap;
+  }
+
+  .switch-group {
+    flex: 1 1 130px;
+  }
+
+  .controls-legend {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  html, body {
+    padding: 6px;
+  }
+
+  .console-wrapper {
+    width: 100%;
+    height: calc(100dvh - 12px);
+    padding: 8px;
+  }
+
+  .tv-bezel {
+    order: 1;
+  }
+
+  .mobile-controls {
+    display: flex;
+    order: 2;
+  }
+
+  .atari-switch-panel {
+    order: 3;
+  }
+
+  .side-right {
+    order: 4;
+  }
+}
