@@ -80,6 +80,14 @@
         </select>
       </div>
 
+      <div class="switch-group touch-only">
+        <label for="controlSideSelect">TOUCH CONTROLS</label>
+        <select id="controlSideSelect">
+          <option value="normal">Move Left / Fire Right</option>
+          <option value="flipped">Move Right / Fire Left</option>
+        </select>
+      </div>
+
       <p class="options-note">Non-commercial fan project inspired by classic 1980s console arcade shooters.</p>
     </aside>
 
@@ -107,9 +115,11 @@
     </aside>
 
     <div class="mobile-controls" aria-label="Touch Controls">
-      <button id="btnLeft" class="touch-btn" type="button">LEFT</button>
+      <div id="movePad" class="move-pad">
+        <button id="btnLeft" class="touch-btn" type="button" tabindex="-1">LEFT</button>
+        <button id="btnRight" class="touch-btn" type="button" tabindex="-1">RIGHT</button>
+      </div>
       <button id="btnFire" class="touch-btn fire-btn" type="button">FIRE</button>
-      <button id="btnRight" class="touch-btn" type="button">RIGHT</button>
       <button id="btnFire2" class="touch-btn fire-btn fire-btn-alt" type="button">FIRE</button>
     </div>
   </div>

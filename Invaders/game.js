@@ -1297,29 +1297,61 @@ if (fireDown && !input.fireLock) firePlayerBullet();
   });
 
   // Mobile Touch & Mouse Controls
-  function bindDirectionButton(btn, dir) {
-    const press = e => {
-      e.preventDefault();
-      if (dir === -1) input.leftHeld = true;
-      if (dir === 1) input.rightHeld = true;
-      input.lastDir = dir;
-    };
-    const release = e => {
-      if (e) e.preventDefault();
-      if (dir === -1) input.leftHeld = false;
-      if (dir === 1) input.rightHeld = false;
-    };
+const movePad = document.getElementById('movePad');
 
-    btn.addEventListener('touchstart', press, { passive: false });
-    btn.addEventListener('touchend', release, { passive: false });
-    btn.addEventListener('touchcancel', release, { passive: false });
-    btn.addEventListener('mousedown', press);
-    btn.addEventListener('mouseup', release);
-    btn.addEventListener('mouseleave', release);
-  }
+function bindMovePad() {
+  const DEADZONE = 14;
+  const RANGE = 30;
+  let pointerId = null;
+  let anchor = 0;
+  let slid = false;
 
-  bindDirectionButton(btnLeft, -1);
-  bindDirectionButton(btnRight, 1);
+  const setDir = dir => {
+    input.leftHeld = dir === -1;
+    input.rightHeld = dir === 1;
+    if (dir !== 0) input.lastDir = dir;
+    btnLeft.classList.toggle('active', dir === -1);
+    btnRight.classList.toggle('active', dir === 1);
+  };
+
+  movePad.addEventListener('pointerdown', e => {
+    if (pointerId !== null) return;
+    e.preventDefault();
+    pointerId = e.pointerId;
+    movePad.setPointerCapture(pointerId);
+    const rect = movePad.getBoundingClientRect();
+    anchor = e.clientX;
+    slid = false;
+    setDir(e.clientX < rect.left + rect.width / 2 ? -1 : 1);
+  });
+
+  movePad.addEventListener('pointermove', e => {
+    if (e.pointerId !== pointerId) return;
+    let dx = e.clientX - anchor;
+    if (!slid && Math.abs(dx) > DEADZONE) slid = true;
+    if (!slid) return;
+    if (dx > RANGE) {
+      anchor = e.clientX - RANGE;
+      dx = RANGE;
+    }
+    if (dx < -RANGE) {
+      anchor = e.clientX + RANGE;
+      dx = -RANGE;
+    }
+    setDir(dx > DEADZONE ? 1 : dx < -DEADZONE ? -1 : 0);
+  });
+
+  const end = e => {
+    if (e.pointerId !== pointerId) return;
+    pointerId = null;
+    setDir(0);
+  };
+
+  movePad.addEventListener('pointerup', end);
+  movePad.addEventListener('pointercancel', end);
+}
+
+bindMovePad();
 
   const pressFire = e => {
     e.preventDefault();
@@ -1366,6 +1398,27 @@ optionsBtn.addEventListener('click', () => {
 optionsCloseBtn.addEventListener('click', () => {
   optionsPanel.classList.remove('is-open');
 });
+
+const controlSideSelect = document.getElementById('controlSideSelect');
+
+function applyControlSide() {
+  document.body.classList.toggle('controls-flipped', controlSideSelect.value === 'flipped');
+  try {
+    localStorage.setItem('invadersControlSide', controlSideSelect.value);
+  } catch (err) {}
+}
+
+try {
+  const saved = localStorage.getItem('invadersControlSide');
+  if (saved === 'normal' || saved === 'flipped') controlSideSelect.value = saved;
+} catch (err) {}
+
+controlSideSelect.addEventListener('change', () => {
+  controlSideSelect.blur();
+  applyControlSide();
+});
+
+applyControlSide();
 
   const portraitQuery = window.matchMedia('(orientation: portrait)');
 

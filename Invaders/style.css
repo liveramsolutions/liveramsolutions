@@ -454,6 +454,40 @@ html, body {
   cursor: default;
 }
 
+.switch-group.touch-only {
+  display: none;
+}
+
+.move-pad {
+  order: 1;
+  flex: 2;
+  display: flex;
+  gap: 10px;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.move-pad .touch-btn {
+  pointer-events: none;
+}
+
+.touch-btn.active {
+  background: #4a413b;
+}
+
+#btnFire {
+  order: 2;
+}
+
+.controls-flipped .move-pad {
+  order: 2;
+}
+
+.controls-flipped #btnFire {
+  order: 1;
+}
+
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
   .atari-switch-panel {
     display: none;
@@ -513,6 +547,10 @@ html, body {
 
   .options-btn {
     display: block;
+  }
+
+  .switch-group.touch-only {
+    display: flex;
   }
 
   .side-right .ufo-legend,
@@ -578,16 +616,21 @@ html, body {
   .mobile-controls {
     order: 3;
     display: grid;
-    grid-template-columns: 1fr 1fr 1.4fr;
+    grid-template-columns: 2fr 1.4fr;
     gap: 10px;
     flex: 0 0 auto;
     height: clamp(96px, 15dvh, 130px);
     margin-top: auto;
   }
 
-  #btnLeft { order: 1; }
-  #btnRight { order: 2; }
-  #btnFire { order: 3; }
+  .move-pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .controls-flipped .mobile-controls {
+    grid-template-columns: 1.4fr 2fr;
+  }
 
   .touch-btn {
     font-size: 1.1rem;
@@ -645,10 +688,17 @@ html, body {
   #soundBtn { grid-area: 2 / 1 / 3 / 3; }
   #optionsBtn { grid-area: 1 / 4 / 2 / 6; }
   #resetBtn { grid-area: 2 / 4 / 3 / 6; }
-  #btnLeft { grid-area: 4 / 1 / 5 / 2; }
-  #btnFire { grid-area: 4 / 2 / 5 / 3; }
-  #btnFire2 { grid-area: 4 / 4 / 5 / 5; display: block; }
-  #btnRight { grid-area: 4 / 5 / 5 / 6; }
+  .move-pad {
+    grid-area: 4 / 1 / 5 / 3;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+
+  #btnFire { grid-area: 4 / 4 / 5 / 6; }
+
+  .controls-flipped .move-pad { grid-area: 4 / 4 / 5 / 6; }
+  .controls-flipped #btnFire { grid-area: 4 / 1 / 5 / 3; }
 
   .atari-btn,
   .touch-btn {
