@@ -17,6 +17,10 @@
   const btnLeft = document.getElementById('btnLeft');
   const btnRight = document.getElementById('btnRight');
   const btnFire = document.getElementById('btnFire');
+  const btnFire2 = document.getElementById('btnFire2');
+  const optionsBtn = document.getElementById('optionsBtn');
+  const optionsCloseBtn = document.getElementById('optionsCloseBtn');
+  const optionsPanel = document.querySelector('.atari-switch-panel');
   const padStatus = document.getElementById('gamepadStatus');
 
   // --- WEB AUDIO SYNTHESIZER (CLASSIC TIA STYLE) ---
@@ -1203,6 +1207,7 @@ if (fireDown && !input.fireLock) firePlayerBullet();
     pollGamepad();
     update(dt);
     syncUfoSiren();
+    syncPhoneUi();
     draw();
     requestAnimationFrame(gameLoop);
   }
@@ -1326,12 +1331,41 @@ if (fireDown && !input.fireLock) firePlayerBullet();
     input.fireHeld = false;
   };
 
-  btnFire.addEventListener('touchstart', pressFire, { passive: false });
-  btnFire.addEventListener('touchend', releaseFire, { passive: false });
-  btnFire.addEventListener('touchcancel', releaseFire, { passive: false });
-  btnFire.addEventListener('mousedown', pressFire);
-  btnFire.addEventListener('mouseup', releaseFire);
-  btnFire.addEventListener('mouseleave', releaseFire);
+  [btnFire, btnFire2].forEach(btn => {
+  btn.addEventListener('touchstart', pressFire, { passive: false });
+  btn.addEventListener('touchend', releaseFire, { passive: false });
+  btn.addEventListener('touchcancel', releaseFire, { passive: false });
+  btn.addEventListener('mousedown', pressFire);
+  btn.addEventListener('mouseup', releaseFire);
+  btn.addEventListener('mouseleave', releaseFire);
+});
+
+const phoneQuery = window.matchMedia('(max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px)');
+let uiLocked = false;
+
+function syncPhoneUi() {
+  const playing = state.started && !state.paused && !state.gameOver;
+  if (phoneQuery.matches && playing && optionsPanel.classList.contains('is-open')) {
+    togglePause();
+    return;
+  }
+  const lock = phoneQuery.matches && playing;
+  if (lock !== uiLocked) {
+    uiLocked = lock;
+    soundBtn.disabled = lock;
+    resetBtn.disabled = lock;
+    optionsBtn.disabled = lock;
+  }
+}
+
+optionsBtn.addEventListener('click', () => {
+  optionsBtn.blur();
+  optionsPanel.classList.add('is-open');
+});
+
+optionsCloseBtn.addEventListener('click', () => {
+  optionsPanel.classList.remove('is-open');
+});
 
   const portraitQuery = window.matchMedia('(orientation: portrait)');
 

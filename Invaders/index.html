@@ -21,6 +21,11 @@
     </div>
 
     <aside class="atari-switch-panel">
+      <div class="options-head">
+        <span class="options-title">OPTIONS</span>
+        <button id="optionsCloseBtn" class="atari-btn" type="button">CLOSE</button>
+      </div>
+
       <div class="switch-group">
         <label for="screenModeSelect">SCREEN VARIANT</label>
         <select id="screenModeSelect">
@@ -74,12 +79,15 @@
           <option value="on">On (2 Rapid Shots)</option>
         </select>
       </div>
+
+      <p class="options-note">Non-commercial fan project inspired by classic 1980s console arcade shooters.</p>
     </aside>
 
     <aside class="side-right">
       <div class="button-group">
         <button id="pauseBtn" class="atari-btn" type="button">PAUSE</button>
         <button id="soundBtn" class="atari-btn" type="button">SOUND: ON</button>
+        <button id="optionsBtn" class="atari-btn options-btn" type="button">OPTIONS</button>
         <button id="resetBtn" class="atari-btn reset-btn" type="button">GAME RESET</button>
       </div>
 
@@ -102,10 +110,11 @@
       <button id="btnLeft" class="touch-btn" type="button">LEFT</button>
       <button id="btnFire" class="touch-btn fire-btn" type="button">FIRE</button>
       <button id="btnRight" class="touch-btn" type="button">RIGHT</button>
+      <button id="btnFire2" class="touch-btn fire-btn fire-btn-alt" type="button">FIRE</button>
     </div>
   </div>
 
   <script src="game.js"></script>
-  <div class="app-version">v2612.01B</div>
+  <div class="app-version">v2026.12A</div>
 </body>
 </html>
