@@ -282,7 +282,7 @@ html, body {
   color: #8c8068;
 }
 
-@media (min-width: 1100px) and (min-height: 501px) {
+@media (min-width: 1100px) and (min-height: 501px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (min-height: 501px) {
   .console-wrapper {
     width: 100%;
     max-width: none;
@@ -486,6 +486,106 @@ html, body {
 
 .controls-flipped #btnFire {
   order: 1;
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) and (min-height: 501px) {
+  .console-wrapper {
+    grid-template-columns: clamp(200px, 20vw, 280px) minmax(0, 1fr) clamp(200px, 20vw, 280px);
+    grid-template-rows: auto minmax(0, 1fr) clamp(110px, 24vh, 200px);
+    grid-template-areas:
+      "head screen right"
+      "left screen right"
+      "pad screen fire";
+  }
+
+  .atari-switch-panel {
+    flex-wrap: nowrap;
+  }
+
+  .switch-group {
+    flex: 0 0 auto;
+  }
+
+  .switch-group.touch-only {
+    display: flex;
+  }
+
+  .controls-legend {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  .mobile-controls {
+    display: contents;
+  }
+
+  .move-pad {
+    grid-area: pad;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  #btnFire {
+    grid-area: fire;
+  }
+
+  .controls-flipped .move-pad {
+    grid-area: fire;
+  }
+
+  .controls-flipped #btnFire {
+    grid-area: pad;
+  }
+
+  .touch-btn {
+    align-self: stretch;
+    justify-self: stretch;
+    font-size: 1.1rem;
+    border-radius: 10px;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) and (orientation: portrait) and (min-width: 601px) {
+  .tv-bezel {
+    order: 1;
+  }
+
+  .mobile-controls {
+    order: 2;
+    display: grid;
+    grid-template-columns: 2fr 1.4fr;
+    gap: 12px;
+    flex: 0 0 auto;
+    height: clamp(110px, 14vh, 180px);
+  }
+
+  .controls-flipped .mobile-controls {
+    grid-template-columns: 1.4fr 2fr;
+  }
+
+  .atari-switch-panel {
+    order: 3;
+  }
+
+  .side-right {
+    order: 4;
+  }
+
+  .move-pad {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .switch-group.touch-only {
+    display: flex;
+  }
+
+  .touch-btn {
+    font-size: 1.2rem;
+    border-radius: 10px;
+  }
 }
 
 @media (max-width: 600px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
