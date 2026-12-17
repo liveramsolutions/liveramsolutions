@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STAR SWARM — Arcade Space Shooter</title>
+  <!-- Created By Mark Livera 2026 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../universalCSS/version.css">
+</head>
+<body>
+  <div id="app">
+    <header id="hud" aria-label="Game HUD">
+      <div class="logo hud-logo" role="img" aria-label="Star Swarm"></div>
+      <div class="hud-group">
+        <span class="hud-label">1UP</span>
+        <span id="score" class="hud-value">000000</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">HIGH SCORE</span>
+        <span id="high-score" class="hud-value">020000</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">STAGE</span>
+        <span id="stage-num" class="hud-value">01</span>
+      </div>
+      <div id="badges-display" aria-label="Stage Badges"></div>
+      <div class="hud-group hud-controls">
+        <button id="btn-audio" class="hud-btn" type="button" title="Toggle Sound & Music">AUDIO: ON</button>
+        <button id="btn-pause" class="hud-btn" type="button" title="Pause Game">PAUSE</button>
+        <button id="btn-reset" class="hud-btn" type="button">RESET</button>
+        <button id="btn-swap" class="hud-btn" type="button">SWAP SIDES</button>
+      </div>
+    </header>
+
+    <main id="viewport-wrapper">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="overlay-card">
+          <div class="badge">INSERT COIN / FREE PLAY</div>
+          <h1 id="overlay-title">STAR SWARM</h1>
+          <div class="logo title-logo" role="img" aria-label="Star Swarm"></div>
+          <p id="overlay-subtitle">DEFEND THE GALACTIC SECTOR</p>
+
+          <div class="mode-selector">
+            <label for="select-aspect">PLAYFIELD MODE:</label>
+            <select id="select-aspect">
+              <option value="classic" selected>Classic Arcade (3:4 Vertical)</option>
+              <option value="widescreen">Widescreen Sector (16:9 Expanded Swarm)</option>
+            </select>
+          </div>
+
+          <div class="mode-selector pace-selector">
+            <label for="select-pace">GAME SPEED:</label>
+            <select id="select-pace">
+              <option value="0.75">Relaxed</option>
+              <option value="0.9" selected>Arcade</option>
+              <option value="1.1">Fast</option>
+            </select>
+          </div>
+
+          <ul class="legend">
+            <li><span class="dot flag"></span>FLAGSHIP — 150 / 400 PTS (TRACTOR BEAM)</li>
+            <li><span class="dot escort"></span>ESCORT — 80 / 160 PTS</li>
+            <li><span class="dot drone"></span>DRONE — 50 / 100 PTS</li>
+            <li><span class="dot dual"></span>RESCUE CAPTURED FIGHTER FOR DUAL FIRE</li>
+          </ul>
+
+          <button id="btn-start" class="primary-btn" type="button">START MISSION</button>
+          <p class="controls-hint">DESKTOP: ARROWS / A-D TO MOVE &bull; SPACE TO FIRE &bull; P TO PAUSE</p>
+          <p class="controls-hint">MOBILE / TABLET: USE ON-SCREEN CONTROLS OR TOUCH &amp; DRAG</p>
+        </div>
+      </div>
+
+      <div id="stage-banner" class="stage-banner hidden" aria-live="polite">STAGE 1</div>
+    </main>
+
+    <footer id="status-bar">
+      <div id="lives-display" aria-label="Remaining Ships"></div>
+    </footer>
+
+    <div id="touch-controls" aria-label="Touch Controls">
+      <div class="touch-dpad">
+        <button id="touch-left" class="touch-btn" type="button" aria-label="Move Left">&#9664;</button>
+        <button id="touch-right" class="touch-btn" type="button" aria-label="Move Right">&#9654;</button>
+      </div>
+      <button id="touch-fire" class="touch-btn fire-btn" type="button" aria-label="Fire">FIRE</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+  <div class="app-version">v2026.12A</div>
+</body>
+</html>

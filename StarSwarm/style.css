@@ -1,0 +1,670 @@
+/* ==========================================================================
+   STAR SWARM — Responsive Arcade Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-space: #04050c;
+  --panel-bg: rgba(10, 14, 30, 0.92);
+  --border-glow: #284b8c;
+  --accent-cyan: #38f2ff;
+  --accent-yellow: #ffd83b;
+  --accent-red: #ff3b5c;
+  --accent-green: #3bff88;
+  --text-main: #f4f7ff;
+  --text-muted: #93a3c7;
+  --hud-height: 48px;
+  --status-height: 36px;
+  --touch-height: 0px;
+}
+
+@media (pointer: coarse), (max-width: 820px) {
+  :root {
+    --touch-height: 84px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-space);
+  color: var(--text-main);
+  font-family: "Courier New", Courier, "Lucida Console", monospace;
+  touch-action: none;
+}
+
+/* Main App Container maximizes full viewport */
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: radial-gradient(circle at center, #0a1026 0%, #030409 100%);
+}
+
+/* ==========================================================================
+   Top Arcade HUD
+   ========================================================================== */
+#hud {
+  height: var(--hud-height);
+  min-height: var(--hud-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+  background: #070a18;
+  border-bottom: 2px solid var(--border-glow);
+  z-index: 10;
+}
+
+.hud-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.1;
+}
+
+.hud-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent-red);
+}
+
+.hud-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+}
+
+.hud-controls {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.hud-btn {
+  background: #101938;
+  color: var(--accent-cyan);
+  border: 1px solid var(--border-glow);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.hud-btn:hover {
+  background: #182756;
+  border-color: var(--accent-cyan);
+}
+
+.hud-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==========================================================================
+   Central Playfield Viewport Wrapper
+   ========================================================================== */
+#viewport-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  height: calc(100% - var(--hud-height) - var(--status-height) - var(--touch-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+/* Subtle CRT scanline overlay */
+#viewport-wrapper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+#game-canvas {
+  display: block;
+  background: #020308;
+  border: 2px solid #1e3566;
+  box-shadow: 0 0 28px rgba(56, 242, 255, 0.15);
+  image-rendering: pixelated;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+/* ==========================================================================
+   Start / Game Over / Pause Overlay
+   ========================================================================== */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 4, 12, 0.82);
+  backdrop-filter: blur(3px);
+  z-index: 8;
+  padding: 16px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-card {
+  width: 100%;
+  max-width: 480px;
+  background: var(--panel-bg);
+  border: 2px solid var(--accent-cyan);
+  border-radius: 8px;
+  padding: 24px 20px;
+  text-align: center;
+  box-shadow: 0 0 32px rgba(56, 242, 255, 0.25);
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--accent-yellow);
+  margin-bottom: 8px;
+  animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0.35; }
+}
+
+#overlay-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 14px rgba(56, 242, 255, 0.6);
+  margin-bottom: 6px;
+}
+
+#overlay-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.mode-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  text-align: left;
+}
+
+.mode-selector label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+  letter-spacing: 0.08em;
+}
+
+.mode-selector select {
+  width: 100%;
+  padding: 10px 12px;
+  background: #0c132b;
+  color: var(--text-main);
+  border: 1px solid var(--accent-cyan);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.legend {
+  list-style: none;
+  text-align: left;
+  background: rgba(5, 8, 20, 0.75);
+  border: 1px solid #1b2c54;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.74rem;
+  color: var(--text-main);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.dot.flag { background: #3bff88; box-shadow: 0 0 6px #3bff88; }
+.dot.escort { background: #ff3b5c; box-shadow: 0 0 6px #ff3b5c; }
+.dot.drone { background: #ffd83b; box-shadow: 0 0 6px #ffd83b; }
+.dot.dual { background: #38f2ff; box-shadow: 0 0 6px #38f2ff; }
+
+.primary-btn {
+  width: 100%;
+  padding: 13px 18px;
+  background: var(--accent-cyan);
+  color: #030612;
+  border: none;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.15s ease;
+  margin-bottom: 12px;
+}
+
+.primary-btn:hover {
+  box-shadow: 0 0 18px rgba(56, 242, 255, 0.7);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.controls-hint {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   Stage Banner Announcement
+   ========================================================================== */
+.stage-banner {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  color: var(--accent-cyan);
+  text-shadow: 0 0 14px rgba(56, 242, 255, 0.8);
+  pointer-events: none;
+  z-index: 6;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.stage-banner.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   Bottom Status Bar (Lives & Stage Badges)
+   ========================================================================== */
+#status-bar {
+  height: var(--status-height);
+  min-height: var(--status-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  background: #070a18;
+  border-top: 2px solid var(--border-glow);
+  z-index: 10;
+}
+
+#lives-display,
+#badges-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-yellow);
+}
+
+/* ==========================================================================
+   Mobile & Tablet Touch Controls
+   ========================================================================== */
+#touch-controls {
+  display: none;
+  height: var(--touch-height);
+  min-height: var(--touch-height);
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 18px;
+  background: #050814;
+  border-top: 1px solid #1b2c54;
+  z-index: 10;
+}
+
+@media (pointer: coarse), (max-width: 820px) {
+  #touch-controls {
+    display: flex;
+  }
+}
+
+.touch-dpad {
+  display: flex;
+  gap: 14px;
+}
+
+.touch-btn {
+  height: 62px;
+  min-width: 72px;
+  background: rgba(24, 39, 86, 0.85);
+  color: var(--accent-cyan);
+  border: 2px solid var(--accent-cyan);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.touch-btn:active,
+.touch-btn.active {
+  background: var(--accent-cyan);
+  color: #030612;
+}
+
+.fire-btn {
+  min-width: 112px;
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+  font-size: 1.05rem;
+  letter-spacing: 0.1em;
+}
+
+.fire-btn:active,
+.fire-btn.active {
+  background: var(--accent-red);
+  color: #ffffff;
+}
+
+/* Compact HUD adjustments for narrow mobile screens */
+@media (max-width: 560px) {
+  #hud {
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .hud-label {
+    font-size: 0.6rem;
+  }
+
+  .hud-value {
+    font-size: 0.85rem;
+  }
+
+  .hud-btn {
+    padding: 5px 6px;
+    font-size: 0.62rem;
+  }
+
+  .overlay-card {
+    padding: 16px 14px;
+  }
+
+  .legend {
+    font-size: 0.68rem;
+  }
+}
+
+#hud { height: auto; min-height: var(--hud-height); flex-wrap: wrap; }
+#viewport-wrapper { min-width: 0; min-height: 0; height: auto; }
+#overlay-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.logo { image-rendering: pixelated; }
+.hud-logo { width: 68px; }
+.title-logo { width: min(80%, 260px); margin-bottom: 10px; }
+.life-icon { height: 26px; image-rendering: pixelated; }
+.overlay-card { max-height: 100%; overflow-y: auto; touch-action: pan-y; }
+
+@media (orientation: portrait) and (max-width: 820px) {
+  .mode-selector:not(.pace-selector) { display: none; }
+  #hud .hud-logo { width: 48px; }
+}
+
+@media (orientation: landscape) {
+  #app {
+    display: grid;
+    grid-template-columns: clamp(150px, 18vw, 260px) minmax(0, 1fr) clamp(150px, 18vw, 260px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-areas: "hud view status" "hud view status";
+  }
+  #hud {
+    grid-area: hud;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 8px;
+    border: 0;
+    border-right: 2px solid var(--border-glow);
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .hud-group { align-items: center; }
+  .hud-controls { flex-direction: column; }
+  .hud-logo { width: 90%; max-width: 186px; }
+  #viewport-wrapper { grid-area: view; }
+  #status-bar {
+    grid-area: status;
+    height: auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 24px;
+    padding: 12px 8px;
+    border: 0;
+    border-left: 2px solid var(--border-glow);
+  }
+  #lives-display, #badges-display { flex-wrap: wrap; justify-content: center; text-align: center; }
+}
+
+@media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-width: 820px) {
+  #app { grid-template-areas: "hud view status" "dpad view fire"; }
+  #touch-controls { display: contents; }
+  .touch-dpad { grid-area: dpad; justify-content: center; gap: 8px; padding: 10px 6px; }
+  .touch-dpad .touch-btn { min-width: 62px; }
+  #touch-fire { grid-area: fire; margin: 10px; min-width: 0; }
+  .hud-logo { max-width: 110px; }
+}
+
+.logo svg { display: block; width: 100%; height: auto; }
+.hud-logo { width: 170px; }
+.title-logo { width: 100%; margin: 0 auto 10px; }
+#btn-swap { display: none; }
+@media (pointer: coarse), (max-width: 820px) {
+  #btn-swap { display: block; }
+  #app.swapped #touch-controls { flex-direction: row-reverse; }
+}
+@media (orientation: portrait) and (max-width: 820px) {
+  #hud .hud-logo { width: 120px; }
+}
+@media (orientation: landscape) {
+  #app { grid-template-columns: minmax(150px, 1fr) minmax(0, auto) minmax(150px, 1fr); }
+  #viewport-wrapper { width: min(calc(100vw - 300px), 134vh); }
+  #app:has(option[value="classic"]:checked) #viewport-wrapper { width: min(calc(100vw - 300px), 76vh); }
+  #hud, #status-bar { background: #04050c no-repeat center / cover; }
+  #hud { background-image: url(side-left.svg); justify-content: center; justify-content: safe center; }
+  #status-bar { background-image: url(side-right.svg); }
+  .hud-logo { width: 100%; max-width: 340px; }
+  .hud-label { font-size: clamp(0.7rem, 2vmin, 1.3rem); }
+  .hud-value { font-size: clamp(1.05rem, 3.4vmin, 2.2rem); }
+  .hud-btn { font-size: clamp(0.72rem, 1.7vmin, 1rem); padding: 0.6em 1em; background: #101938; }
+  #lives-display, #badges-display { font-size: clamp(0.8rem, 2.4vmin, 1.5rem); }
+  .life-icon { height: clamp(26px, 6vmin, 60px); }
+}
+@media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-width: 820px) {
+  #app { grid-template-areas: "hud view status" "dpad view fire"; }
+  #app.swapped { grid-template-areas: "hud view status" "fire view dpad"; }
+  .hud-logo { max-width: 130px; }
+}
+
+.hud-controls { margin-left: auto; }
+#badges-display { font-size: 0.75rem; font-weight: 700; color: var(--accent-yellow); }
+#status-bar { height: auto; }
+@media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-width: 820px) {
+  #lives-display { flex-direction: column; gap: 4px; }
+}
+@media (orientation: landscape) {
+  #hud, #status-bar {
+    background-image: var(--art);
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  #hud {
+    justify-content: flex-start;
+    background-size: min(30vmin, 100%) auto, min(11vmin, 7vw) auto, min(11vmin, 7vw) auto, min(9vmin, 6vw) auto, cover;
+    background-position: 50% 98%, 15% 58%, 85% 68%, 25% 80%, center;
+  }
+  #status-bar {
+    justify-content: flex-start;
+    background-size: min(34vmin, 100%) auto, min(13vmin, 8vw) auto, min(11vmin, 7vw) auto, min(10vmin, 7vw) auto, cover;
+    background-position: 50% 98%, 80% 42%, 15% 60%, 75% 76%, center;
+  }
+  .hud-controls { margin: 0 0 0 auto; align-self: flex-end; align-items: stretch; }
+  #lives-display { margin: auto 0; }
+  .hud-value { font-size: clamp(1.2rem, min(7vmin, 3.6vw), 4.5rem); }
+  .hud-label { font-size: clamp(0.75rem, min(3vmin, 1.8vw), 1.8rem); }
+  #badges-display { font-size: clamp(0.75rem, min(2.6vmin, 1.6vw), 1.6rem); }
+}
+
+.decor { display: none; }
+@media (orientation: landscape) {
+  #hud { background-image: url(side-left.svg); background-size: cover; background-position: center; }
+  #status-bar { background-image: url(side-right.svg); background-size: cover; background-position: center; }
+  #hud > *, #status-bar > * { flex-shrink: 0; }
+  #lives-display { margin: 16px 0 0; }
+  #hud > .decor, #status-bar > .decor {
+    display: block;
+    flex: 1 1 0;
+    align-self: stretch;
+    min-height: 0;
+    background-repeat: no-repeat;
+    background-size: min(100%, 30vmin) auto, min(11vmin, 7vw) auto, min(11vmin, 7vw) auto, min(9vmin, 6vw) auto;
+    background-position: 50% 100%, 10% 5%, 90% 30%, 25% 55%;
+  }
+  .hud-value { font-size: clamp(1.1rem, min(7vmin, 2.8vw), 4.5rem); }
+  .hud-label { font-size: clamp(0.75rem, min(3vmin, 1.6vw), 1.8rem); }
+}
+
+.side-legend {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .mode-selector:not(.pace-selector) { display: none; }
+  .overlay { padding: 0; }
+  .overlay-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    width: 95%;
+    height: 95%;
+    max-width: none;
+  }
+  .overlay-card > * { flex-shrink: 0; }
+}
+
+@media (pointer: coarse), (max-width: 820px) {
+  :root { --touch-height: 104px; }
+  #touch-controls { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (orientation: landscape) and (pointer: coarse), (orientation: landscape) and (max-width: 820px) {
+  .touch-dpad { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+  #touch-fire { margin-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+}
+
+@media (pointer: coarse) and (min-width: 700px) and (min-height: 700px) {
+  .overlay-card .title-logo { width: 90%; max-width: 520px; }
+  .overlay-card .badge,
+  #overlay-subtitle,
+  .overlay-card .mode-selector label { font-size: 1.1rem; }
+  .overlay-card select,
+  .overlay-card .legend { font-size: 1.05rem; }
+  .overlay-card select { padding: 14px; }
+  .overlay-card .primary-btn { font-size: 1.4rem; padding: 18px; }
+  .overlay-card .controls-hint { font-size: 0.9rem; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+  .overlay-card { padding: 12px; }
+  .overlay-card .badge,
+  .overlay-card .title-logo,
+  #overlay-subtitle,
+  .overlay-card .legend,
+  .overlay-card .controls-hint { display: none; }
+  .overlay-card .pace-selector { text-align: center; margin-bottom: 24px; }
+  .overlay-card .mode-selector label { font-size: 1rem; }
+  .overlay-card select { font-size: 1.1rem; padding: 14px; }
+  .overlay-card .primary-btn { font-size: 1.3rem; padding: 20px; margin: 0; }
+
+  #hud,
+  #status-bar { overflow: hidden; gap: 6px; padding: 6px; }
+  #status-bar .hud-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    width: 100%;
+    margin: 0;
+  }
+  #status-bar .hud-btn { padding: 8px 4px; font-size: 0.65rem; }
+  #lives-display { flex-direction: row; justify-content: center; margin: 4px 0 0; gap: 4px; }
+  #lives-display .life-icon { height: 22px; }
+  #status-bar .side-legend {
+    display: flex;
+    align-self: stretch;
+    gap: 4px;
+    margin: 4px 0 0;
+    padding: 6px;
+    font-size: 0.6rem;
+  }
+  .side-legend li { gap: 6px; }
+  .side-legend .dot { width: 8px; height: 8px; }
+  #status-bar > .decor { display: none; }
+}
