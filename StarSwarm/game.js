@@ -1477,8 +1477,31 @@
     btn.addEventListener("mouseleave", end);
   };
 
-  bindHoldButton(touchLeftBtn, "left");
-  bindHoldButton(touchRightBtn, "right");
+  const dpad = document.querySelector(".touch-dpad");
+  const steer = (e) => {
+    const rect = dpad.getBoundingClientRect();
+    const goLeft = e.clientX < rect.left + rect.width / 2;
+    state.keys.left = goLeft;
+    state.keys.right = !goLeft;
+    touchLeftBtn.classList.toggle("active", goLeft);
+    touchRightBtn.classList.toggle("active", !goLeft);
+  };
+  const release = () => {
+    state.keys.left = false;
+    state.keys.right = false;
+    touchLeftBtn.classList.remove("active");
+    touchRightBtn.classList.remove("active");
+  };
+  dpad.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    dpad.setPointerCapture(e.pointerId);
+    steer(e);
+  });
+  dpad.addEventListener("pointermove", (e) => {
+    if (dpad.hasPointerCapture(e.pointerId)) steer(e);
+  });
+  dpad.addEventListener("pointerup", release);
+  dpad.addEventListener("pointercancel", release);
   bindHoldButton(touchFireBtn, "fire", firePlayerWeapon);
 
   let activeTouchId = null;
@@ -1533,7 +1556,7 @@
   function drawLogo(el, n) {
     const word = (attrs) => `<text x="210" y="82" text-anchor="middle" textLength="370" lengthAdjust="spacingAndGlyphs" ${attrs}>STAR SWARM</text>`;
     el.innerHTML = `<svg viewBox="0 0 420 120" font-family="'Racing Sans One', Impact, sans-serif" font-size="72" stroke-linejoin="round">
-      <defs><linearGradient id="logo-fill-${n}" x1="0" y1="0" x2="0" y2="1">
+      <defs><linearGradient id="logo-fill-${n}" gradientUnits="userSpaceOnUse" x1="0" y1="28" x2="0" y2="90">
         <stop offset="0.15" stop-color="#fff"/><stop offset="0.55" stop-color="#38f2ff"/><stop offset="1" stop-color="#7b3bff"/>
       </linearGradient></defs>
       ${word('fill="none" stroke="#ff2e9a" stroke-width="14"')}
