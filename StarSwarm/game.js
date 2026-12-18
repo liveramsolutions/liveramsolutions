@@ -891,6 +891,7 @@
           e.angle = 0;
           if (state.isChallengeStage) {
             e.mode = "diving";
+            e.holdTimer = Math.random() * 2.6;
             e.diveTime = 0;
             e.diveStartX = e.x;
             e.diveStartY = e.y;
@@ -904,9 +905,15 @@
         e.y += (targetHomeY - e.y) * Math.min(1, dt * 8);
         e.angle = 0;
       } else if (e.mode === "diving") {
+        if (e.holdTimer > 0) {
+          e.holdTimer -= dt;
+          e.x = targetHomeX;
+          e.y = targetHomeY;
+          continue;
+        }
         e.diveTime += dt;
         // Smoother, more readable dive velocity
-        const speedY = state.isChallengeStage ? 140 : 175 + state.stage * 11;
+        const speedY = state.isChallengeStage ? 105 : 175 + state.stage * 11;
         const prevX = e.x;
         const prevY = e.y;
 
@@ -914,7 +921,7 @@
         e.x =
           e.diveStartX +
           (e.diveTargetX - e.diveStartX) * Math.min(1, e.diveTime * 0.45) +
-          Math.sin(e.diveTime * 3.6) * 65;
+          Math.sin(e.diveTime * (state.isChallengeStage ? 2.4 : 3.6)) * (state.isChallengeStage ? 45 : 65);
 
         e.angle = Math.atan2(e.y - prevY, e.x - prevX) - Math.PI / 2;
 
@@ -1046,7 +1053,10 @@
 
       for (let eIdx = state.enemies.length - 1; eIdx >= 0; eIdx--) {
         const enemy = state.enemies[eIdx];
-        if (Math.abs(bullet.x - enemy.x) < 18 && Math.abs(bullet.y - enemy.y) < 16) {
+        if (
+          Math.abs(bullet.x - enemy.x) < (state.isChallengeStage ? 26 : 18) &&
+          Math.abs(bullet.y - enemy.y) < (state.isChallengeStage ? 24 : 16)
+        ) {
           bulletConsumed = true;
           enemy.hp -= state.isChallengeStage ? enemy.hp : 1;
 
@@ -1393,13 +1403,24 @@
 
   function triggerGameOver() {
     state.running = false;
+    state.gameOverPending = true;
     audio.stopAmbientPulse();
     audio.gameOverJingle();
 
-    overlayTitleEl.textContent = "GAME OVER";
-    overlaySubtitleEl.textContent = `FINAL SCORE: ${String(state.score).padStart(6, "0")} — STAGE ${state.stage}`;
-    btnStart.textContent = "PLAY AGAIN";
-    overlayEl.classList.remove("hidden");
+    stageBannerEl.textContent = "GAME OVER";
+    stageBannerEl.style.color = "var(--accent-red)";
+    stageBannerEl.classList.remove("hidden");
+    state.bannerTimer = 99;
+
+    setTimeout(() => {
+      state.gameOverPending = false;
+      stageBannerEl.classList.add("hidden");
+      stageBannerEl.style.color = "";
+      overlayTitleEl.textContent = "GAME OVER";
+      overlaySubtitleEl.textContent = `FINAL SCORE: ${String(state.score).padStart(6, "0")} — STAGE ${state.stage}`;
+      btnStart.textContent = "PLAY AGAIN";
+      overlayEl.classList.remove("hidden");
+    }, 4000);
   }
 
   function togglePause() {
@@ -1606,6 +1627,39 @@
     }, 2500);
   });
 
+  const btnFullscreen = document.getElementById("btn-fullscreen");
+  const toggleFullscreen = () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen().catch(() => {});
+  };
+  btnFullscreen.addEventListener("click", toggleFullscreen);
+  document.addEventListener("fullscreenchange", () => {
+    btnFullscreen.textContent = document.fullscreenElement ? "WINDOWED" : "FULLSCREEN";
+  });
+  document.getElementById("btn-start").addEventListener("click", () => {
+    if (wideAllowed.matches && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    }
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "f" || e.key === "F") toggleFullscreen();
+  });
+
+  const btnBack = document.getElementById("btn-back");
+  let backArmed = null;
+  btnBack.addEventListener("click", () => {
+    if (backArmed) {
+      if (history.length > 1) history.back();
+      else location.href = "../";
+      return;
+    }
+    btnBack.textContent = "CONFIRM?";
+    backArmed = setTimeout(() => {
+      backArmed = null;
+      btnBack.textContent = "BACK";
+    }, 2500);
+  });
+
   const appEl = document.getElementById("app");
   try {
     appEl.classList.toggle("swapped", localStorage.getItem("star_swarm_swap") === "1");
@@ -1652,7 +1706,7 @@
     if (now.fire && !padHeld.fire) firePlayerWeapon();
     if (now.start && !padHeld.start) {
       if (state.running) togglePause();
-      else document.getElementById("btn-start").click();
+      else if (!state.gameOverPending) document.getElementById("btn-start").click();
     }
     Object.assign(padHeld, now);
     requestAnimationFrame(pollGamepads);
