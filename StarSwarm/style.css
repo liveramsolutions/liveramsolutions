@@ -690,3 +690,7 @@ body {
     height: 72px;
   }
 }
+
+@media (pointer: coarse) {
+  #btn-fullscreen { display: none; }
+}
