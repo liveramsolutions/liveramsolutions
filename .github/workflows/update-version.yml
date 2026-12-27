@@ -1,126 +1,208 @@
-name: Precision Functional Versioning
+name: App Versioning
+
 on:
   push:
     branches:
-      - main # CHANGE THIS to 'master' if your repo default branch is master
+      - main
+
+permissions:
+  contents: write
+  pages: write
+
 jobs:
-  version-injection:
+  version:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
-
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v5
         with:
-          fetch-depth: 2 # Required to pull change logs for comparative evaluation
+          fetch-depth: 0
 
-      - name: Calculate and Inject Version
-        id: versioning
+      - name: Update versions
+        env:
+          BEFORE: ${{ github.event.before }}
+          BRANCH: ${{ github.ref_name }}
+          GH_TOKEN: ${{ github.token }}
+          TZ: Australia/Sydney
         run: |
-          YYMM=$(date +'%y%m')
-          CHANGED_FILES=$(git diff --name-only HEAD~1 HEAD | grep -E '^[^/]+/.+\.html$' || true)
-          
-          if [ -z "$CHANGED_FILES" ]; then
-            echo "No subfolder HTML files modified. Skipping."
-            echo "should_commit=false" >> $GITHUB_ENV
-            exit 0
-          fi
+          python3 - <<'PY'
+          import os, re, subprocess, sys, time
+          from datetime import datetime
 
-          HAS_UPDATED_FILES=false
+          EXCLUDED = {"coming soon", "comingsoon", "about", "apppage"}
+          VERSION = re.compile(r"v(\d{4})\.(\d{2,})([A-Z])")
+          CODE = (".js", ".mjs", ".ts", ".jsx", ".tsx", ".html")
+          FUNCTIONS = [
+              re.compile(r"\bfunction\s*\*?\s+([A-Za-z_$][\w$]*)"),
+              re.compile(r"([A-Za-z_$][\w$]*)\s*[:=]\s*(?:async\s+)?(?:function\b|\([^()]*\)\s*=>|[A-Za-z_$][\w$]*\s*=>)"),
+              re.compile(r"^\s*(?:static\s+)?(?:async\s+)?(?!(?:if|for|while|switch|catch|function)\b)([A-Za-z_$#][\w$]*)\s*\([^()]*\)\s*\{", re.M),
+          ]
+          LEVELS = {"minor": 1, "complex": 2, "major": 3}
+          WINDOW = 3 * 60 * 60
 
-          for FILE in $CHANGED_FILES; do
-            if [ ! -f "$FILE" ]; then continue; fi
-            
-            echo "----------------------------------------"
-            echo "Analyzing: $FILE"
-            
-            # 1. Total Line Changes Check
-            CHANGES=$(git diff --numstat HEAD~1 HEAD -- "$FILE" || echo "0 0")
-            ADDED=$(echo "$CHANGES" | awk '{print $1}')
-            DELETED=$(echo "$CHANGES" | awk '{print $2}')
-            ADDED=${ADDED:-0}
-            DELETED=${DELETED:-0}
-            TOTAL_CHANGES=$((ADDED + DELETED))
-            
-            if [ "$TOTAL_CHANGES" -le 2 ]; then
-              echo "Skipping: 2 or fewer line changes ($TOTAL_CHANGES found)."
-              continue
-            fi
+          def git(*args, check=True):
+              result = subprocess.run(["git", *args], capture_output=True)
+              if check and result.returncode:
+                  sys.exit(result.stderr.decode(errors="replace"))
+              return result.stdout.decode(errors="replace") if result.returncode == 0 else None
 
-            HAS_UPDATED_FILES=true
+          head = os.environ["GITHUB_SHA"]
+          base = os.environ["BEFORE"]
+          if set(base) == {"0"} or git("cat-file", "-e", base + "^{commit}", check=False) is None:
+              base = head + "~1"
 
-            # 2. Functional Code Check (buttons, inputs, JS functions)
-            RAW_DIFF=$(git diff -U0 HEAD~1 HEAD -- "$FILE")
-            
-            if echo "$RAW_DIFF" | grep -Ei '^[+-].*(<button|<input|function\s+[a-zA-Z0-9_]+|\(.*=>)' > /dev/null; then
-              echo "Functional elements (button/input/function) modified!"
-              IS_STRUCTURAL=true
-            else
-              echo "Standard text/style change. No functional elements modified."
-              IS_STRUCTURAL=false
-            fi
+          def app_of(path):
+              parts = path.split("/")
+              if len(parts) < 2 or parts[0].startswith(".") or parts[0].lower() in EXCLUDED:
+                  return None
+              return parts[0]
 
-            # 3. Apply Versioning Logic
-            if grep -q "{{VERSION}}" "$FILE"; then
-              # Brand new pages always start at 01A
-              NEW_VERSION="v${YYMM}.01A"
-              sed -i "s/{{VERSION}}/$NEW_VERSION/g" "$FILE"
-              echo "Initialized template with $NEW_VERSION"
-            else
-              # Matches patterns like v2606.01A, v2606.02B, etc.
-              CURRENT_VERSION=$(grep -oE 'v[0-9]{4}\.[0-9]{2}[A-Z]' "$FILE" | head -n 1 || true)
-              
-              if [ -z "$CURRENT_VERSION" ]; then
-                NEW_VERSION="v${YYMM}.01A"
-              else
-                CURR_YYMM=$(echo "$CURRENT_VERSION" | cut -c 2-5)
-                CURR_NN=$(echo "$CURRENT_VERSION" | grep -oE '\.[0-9]{2}' | head -n 1 | tr -d '.')
-                CURR_LETTER=$(echo "$CURRENT_VERSION" | grep -oE '[A-Z]$')
-                
-                # Determine Next Letter
-                if [ "$IS_STRUCTURAL" = true ]; then
-                  # Convert letter to ASCII integer, increment, and convert back to character
-                  ASCII_VAL=$(printf '%d' "'$CURR_LETTER")
-                  NEXT_ASCII=$((ASCII_VAL + 1))
-                  
-                  # Guard constraint to stay within A-Z limits
-                  if [ $NEXT_ASCII -gt 90 ]; then NEXT_ASCII=90; fi
-                  NEXT_LETTER=$(printf "\\$(printf '%03o' "$NEXT_ASCII")")
-                else
-                  NEXT_LETTER=$CURR_LETTER
-                fi
+          apps = {}
+          fields = iter(git("diff", "--numstat", "-z", "-M", base, head).split("\0"))
+          for field in fields:
+              if not field:
+                  continue
+              added, deleted, path = field.split("\t", 2)
+              paths = [path] if path else [next(fields), next(fields)]
+              for app in {app_of(p) for p in paths} - {None}:
+                  stats = apps.setdefault(app, {"lines": 0, "binary": False})
+                  if added == "-":
+                      stats["binary"] = True
+                  else:
+                      stats["lines"] += max(int(added), int(deleted))
 
-                # Determine Next Number based on timeframe
-                if [ "$CURR_YYMM" = "$YYMM" ]; then
-                  NEXT_NN=$(printf "%02d" $((10#$CURR_NN + 1)))
-                  NEW_VERSION="v${YYMM}.${NEXT_NN}${NEXT_LETTER}"
-                else
-                  # New month resets count to .01 but carries over structural letter tracking
-                  NEW_VERSION="v${YYMM}.01${NEXT_LETTER}"
-                fi
-              fi
-              
-              # Replace the existing version format entirely
-              sed -i -E "s/v[0-9]{4}\.[0-9]{2}[A-Z]/$NEW_VERSION/g" "$FILE"
-              echo "Updated page version to: $NEW_VERSION"
-            fi
-          done
+          def version_at(ref, app):
+              text = git("show", f"{ref}:{app}/index.html", check=False)
+              match = VERSION.search(text) if text else None
+              return match.group(0) if match else None
 
-          echo "should_commit=$HAS_UPDATED_FILES" >> $GITHUB_ENV
+          def order(version):
+              yymm, number, letter = VERSION.fullmatch(version).groups()
+              return int(yymm), int(number), letter
 
-      - name: Commit and Push Updated Pages
-        if: env.should_commit == 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          def highest(app):
+              commits = git("log", "--format=%H", base, "--", app + "/index.html").split()
+              found = [v for v in (version_at(c, app) for c in commits) if v]
+              return max(found, key=order, default=None)
 
-          git add */*.html
+          def scan(ref, app):
+              total, names = 0, set()
+              for path in git("ls-tree", "-r", "-z", "--name-only", ref, "--", app + "/").split("\0"):
+                  if not path:
+                      continue
+                  text = git("show", f"{ref}:{path}")
+                  if "\0" in text:
+                      continue
+                  total += len(text.splitlines())
+                  if path.lower().endswith(CODE) and ".min." not in path:
+                      for pattern in FUNCTIONS:
+                          names.update(pattern.findall(text))
+              return total, names
 
-          if git diff --staged --quiet; then
-            echo "No version changes to commit."
-            exit 0
-          fi
+          def classify(app, stats, current):
+              if stats["lines"] <= 3:
+                  return "minor" if stats["binary"] else None
+              previous = last_bump(app)
+              if previous and previous[1] == current and time.time() - previous[3] < WINDOW:
+                  current = previous[0]
+              found = git("log", "--reverse", "--format=%H", "-S" + current, head, "--", app + "/index.html").split()
+              ref = found[0] if found else base
+              removed = 0
+              fields = iter(git("diff", "--numstat", "-z", "-M", ref, head, "--", app + "/").split("\0"))
+              for field in fields:
+                  if not field:
+                      continue
+                  _, deleted, path = field.split("\t", 2)
+                  if not path:
+                      next(fields), next(fields)
+                  if deleted != "-":
+                      removed += int(deleted)
+              total = scan(ref, app)[0]
+              if total and removed * 2 >= total:
+                  return "major"
+              return "complex" if scan(head, app)[1] != scan(base, app)[1] else "minor"
 
-          git commit -m "automation: apply sequential suffix schema [skip ci]"
-          git push
+          def bump(version, level):
+              yymm, number, letter = VERSION.fullmatch(version).groups()
+              number = int(number)
+              if level == "major":
+                  now = datetime.now().strftime("%y%m")
+                  if now != yymm:
+                      return f"v{now}.01A"
+                  number += 10
+              elif level == "complex" or letter == "Z":
+                  number, letter = number + 1, "A"
+              else:
+                  letter = chr(ord(letter) + 1)
+              return f"v{yymm}.{number:02d}{letter}"
+
+          def last_bump(app):
+              log = git("log", "--author=github-actions", "--since=4.hours", "--format=%B")
+              for line in log.splitlines():
+                  parts = line.split("|")
+                  if len(parts) == 6 and parts[0] == "Version-Bump" and parts[1] == app:
+                      return parts[2], parts[3], parts[4], int(parts[5])
+              return None
+
+          changes = {}
+          for app, stats in apps.items():
+              old, new = highest(app), version_at(head, app)
+              if not old or not new:
+                  print(f"{app}: no version line or new app, skipped")
+              elif order(new) > order(old):
+                  print(f"{app}: version raised by hand, left at {new}")
+              else:
+                  stale = new != old
+                  if stale:
+                      stats["lines"] -= 1
+                      print(f"{app}: pushed {new} is behind live {old}")
+                  level = classify(app, stats, old)
+                  print(f"{app}: {stats['lines']} lines changed, {level or 'too small'}")
+                  if level or stale:
+                      changes[app] = level, old
+
+          if not changes:
+              sys.exit(0)
+
+
+          branch = os.environ["BRANCH"]
+          git("config", "user.name", "github-actions[bot]")
+          git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+
+          for attempt in range(3):
+              git("fetch", "origin", branch)
+              git("checkout", "-B", branch, "origin/" + branch)
+              notes, changed = [], False
+              for app, (level, live) in changes.items():
+                  current = version_at("HEAD", app)
+                  if not current:
+                      continue
+                  target, source, started = live, live, int(time.time())
+                  previous = last_bump(app)
+                  recent = previous and previous[1] == live and started - previous[3] < WINDOW
+                  if level and not (recent and LEVELS[level] <= LEVELS[previous[2]]):
+                      if recent:
+                          source, started = previous[0], previous[3]
+                      target = bump(source, level)
+                      notes.append(f"Version-Bump|{app}|{source}|{target}|{level}|{started}")
+                  if target == current:
+                      print(f"{app}: stays {current}")
+                      continue
+                  path = f"{app}/index.html"
+                  with open(path, "rb") as f:
+                      data = f.read()
+                  with open(path, "wb") as f:
+                      f.write(data.replace(current.encode(), target.encode()))
+                  git("add", "--", path)
+                  changed = True
+                  print(f"{app}: {current} -> {target}")
+              if not changed:
+                  sys.exit(0)
+              git("commit", "-m", "automation: update app versions", "-m", "\n".join(notes))
+              if git("push", "origin", branch, check=False) is not None:
+                  break
+          else:
+              sys.exit("Push failed after 3 attempts")
+
+          subprocess.run(["gh", "api", "-X", "POST", f"repos/{os.environ['GITHUB_REPOSITORY']}/pages/builds"])
+          PY
