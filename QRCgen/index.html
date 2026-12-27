@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Generator | Links, Wi-Fi &amp; Digital vCards</title>
+  <!-- Created By Mark Livera 2026 -->
+    <link rel="stylesheet" href="../universalCSS/version.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="badge">Instant Client-Side Generator</div>
+      <h1>QR Code Generator</h1>
+      <p>Create custom QR codes for links, guest Wi-Fi logins, text, or digital contact cards.</p>
+    </header>
+
+    <div class="generator-layout">
+      <!-- Left Panel: Content & Customisation -->
+      <section class="card controls-panel" aria-label="QR Code Settings">
+        <!-- Type Tabs -->
+        <nav class="mode-tabs" role="tablist" aria-label="QR Code Content Type">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-mode="url">URL</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="wifi">Wi-Fi</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="text">Text</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="vcard">Contact</button>
+        </nav>
+
+        <!-- Mode 1: URL -->
+        <div id="panel-url" class="mode-panel">
+          <div class="field">
+            <label for="qr-url">Website or Link URL</label>
+            <input type="url" id="qr-url" value="https://example.com.au" placeholder="https://yourwebsite.com.au" />
+          </div>
+        </div>
+
+        <!-- Mode 2: Wi-Fi -->
+        <div id="panel-wifi" class="mode-panel hidden">
+          <div class="field">
+            <label for="wifi-ssid">Network Name (SSID)</label>
+            <input type="text" id="wifi-ssid" placeholder="e.g., Home_Guest_5G" />
+          </div>
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="wifi-pass">Password</label>
+              <input type="text" id="wifi-pass" placeholder="Enter Wi-Fi password" />
+            </div>
+            <div class="field">
+              <label for="wifi-enc">Security</label>
+              <select id="wifi-enc">
+                <option value="WPA" selected>WPA / WPA2 / WPA3</option>
+                <option value="WEP">WEP</option>
+                <option value="nopass">None (Open)</option>
+              </select>
+            </div>
+          </div>
+          <label class="checkbox-row" for="wifi-hidden">
+            <input type="checkbox" id="wifi-hidden" />
+            <span>Hidden network</span>
+          </label>
+        </div>
+
+        <!-- Mode 3: Text -->
+        <div id="panel-text" class="mode-panel hidden">
+          <div class="field">
+            <label for="qr-text">Plain Text Message</label>
+            <textarea id="qr-text" rows="4" placeholder="Enter any text, note, or code..."></textarea>
+          </div>
+        </div>
+
+        <!-- Mode 4: Contact vCard -->
+        <div id="panel-vcard" class="mode-panel hidden">
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="vc-first">First Name</label>
+              <input type="text" id="vc-first" placeholder="Alex" />
+            </div>
+            <div class="field">
+              <label for="vc-last">Last Name</label>
+              <input type="text" id="vc-last" placeholder="Taylor" />
+            </div>
+          </div>
+          <div class="form-row two-col">
+            <div class="field">
+              <label for="vc-phone">Mobile / Phone</label>
+              <input type="tel" id="vc-phone" placeholder="+61 400 000 000" />
+            </div>
+            <div class="field">
+              <label for="vc-email">Email</label>
+              <input type="email" id="vc-email" placeholder="alex@example.com.au" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="vc-org">Business / Organisation</label>
+            <input type="text" id="vc-org" placeholder="Melbourne Design Studio" />
+          </div>
+        </div>
+
+        <!-- Appearance Settings -->
+        <div class="style-section">
+          <h2>Appearance &amp; Quality</h2>
+          <div class="form-row three-col">
+            <div class="field">
+              <label for="fg-color">Dots Colour</label>
+              <div class="color-picker-wrap">
+                <input type="color" id="fg-color" value="#0f172a" />
+                <span id="fg-hex">#0F172A</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bg-color">Background</label>
+              <div class="color-picker-wrap">
+                <input type="color" id="bg-color" value="#ffffff" />
+                <span id="bg-hex">#FFFFFF</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ecc-level">Error Correction</label>
+              <select id="ecc-level">
+                <option value="L">Low (7%)</option>
+                <option value="M" selected>Medium (15%)</option>
+                <option value="Q">Quartile (25%)</option>
+                <option value="H">High (30%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Live Preview & Actions -->
+      <section class="card preview-panel" aria-label="QR Code Preview">
+        <div class="qr-stage">
+          <canvas id="qr-canvas"></canvas>
+          <p id="wifi-card-caption" class="wifi-caption hidden"></p>
+        </div>
+
+        <p id="qr-error" class="qr-error hidden" role="alert">That's too much text for one QR code. Shorten it or choose a lower error correction level.</p>
+
+        <p id="payload-preview" class="payload-preview">https://example.com.au</p>
+
+        <div class="action-buttons">
+          <button type="button" id="download-png-btn" class="btn-primary">
+            Download High-Res PNG
+          </button>
+          <button type="button" id="copy-img-btn" class="btn-secondary">
+            Copy Image
+          </button>
+          <button type="button" id="print-btn" class="btn-secondary">
+            Print QR Code
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+ <script src="qrcode.js"></script>
+<script src="script.js"></script>
+<div class="app-version">v2612.01A</div>
+</body>
+</html>
