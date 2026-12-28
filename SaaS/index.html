@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subscription &amp; SaaS Waste Auditor</title>
+    <!-- Created by Mark Liver 2026 -->
+    <link rel="stylesheet" href="../universalCSS/version.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <button type="button" class="btn btn-secondary help" id="helpButton">💡 What is SaaS?</button>
+        <a class="btn btn-secondary back" href="../index.html">← Back</a>
+        <div class="badge">
+          🔒 Zero Tracking · No Logins · Local Storage Only
+        </div>
+        <h1>Subscription & SaaS Waste Auditor</h1>
+        <p class="subtitle">
+          Calculate how much you are spending on subscriptions and if it's worth it
+        </p>
+      </header>
+
+      <main class="layout">
+      <div class="summary">
+
+      <!-- Financial Dashboard Insights -->
+      <div class="dashboard">
+        <div class="stat-card">
+          <div class="stat-title">Total Annual Cost</div>
+          <div id="totalCost" class="stat-value total">$0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Annual Active Value</div>
+          <div id="activeValue" class="stat-value value">$0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-title">Annual Financial Waste</div>
+          <div id="financialWaste" class="stat-value waste">$0</div>
+        </div>
+      </div>
+
+      <!-- Visual Dashboard Graph -->
+      <div class="leak-dashboard">
+        <div class="stat-title" style="text-align: left">
+          Live Wallet Leak Efficiency
+        </div>
+        <div class="bar-container">
+          <div class="bar-segment bar-value"></div>
+          <div class="bar-segment bar-waste"></div>
+        </div>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="dot green"></span> <span>Active Value (<span id="valPct">0%</span>)</span>
+          </div>
+          <div class="legend-item">
+            <span class="dot red"></span> <span>Money for Nothing (<span id="wstPct">0%</span>)</span>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+      <!-- Active Audit Card -->
+      <div class="card">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 30%">Subscription Name</th>
+                <th style="width: 20%">Cost ($)</th>
+                <th style="width: 20%">Billing Cycle</th>
+                <th style="width: 20%">Usage</th>
+                <th style="width: 10%">Action</th>
+              </tr>
+            </thead>
+            <tbody id="subscriptionRows">
+              <!-- Rows populated dynamically by JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="toolbar">
+          <button class="btn" id="addButton">➕ Add Subscription</button>
+          <div class="file-actions">
+            <button class="btn btn-secondary" id="saveButton">
+              💾 Save
+            </button>
+            <button
+              class="btn btn-secondary"
+              id="loadButton"
+            >
+              📂 Load
+            </button>
+            <input
+              type="file"
+              id="fileInput"
+              accept=".json"
+            />
+          </div>
+        </div>
+      </div>
+      </main>
+    </div>
+
+    <div class="app-version">v2608.01A</div>
+    <dialog class="popup" id="helpDialog" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">What is a "SaaS" subscription?</h2>
+      <div class="explainer-content">
+          <p>
+            <strong>SaaS</strong> stands for
+            <strong>Software as a Service</strong>. Instead of buying software
+            once on a disc, you pay a recurring weekly, monthly, or annual
+            subscription fee to access it over the internet (examples include
+            Netflix, Spotify, Microsoft 365, or Adobe Creative Cloud).
+          </p>
+          <p>
+            Because these micro-payments can be auto-debited quietly in the
+            background, it is easy to experience
+            <strong>"subscription creep"</strong> paying for software, gym
+            tiers, or media clouds you rarely or never actually use.
+          </p>
+        </div>
+      <form method="dialog">
+        <button class="btn">Close</button>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
