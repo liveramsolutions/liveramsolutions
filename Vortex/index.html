@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>ORBITAL VORTEX - Classic Circular Arcade Shooter</title>
+        <!-- Created By Mark Livera 2026 -->
+    <link rel="stylesheet" href="../universalCSS/version.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Press+Start+2P&display=swap">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="hud-left" class="hud-panel"><div class="hud-logo" aria-label="Orbital Vortex"><span>ORBITAL</span> <span>VORTEX</span></div>
+      <div class="hud-group">
+        <span class="hud-label">1UP</span>
+        <span id="scoreVal" class="hud-value">000000</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">HIGH</span>
+        <span id="highScoreVal" class="hud-value">010000</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">SECTOR</span>
+        <span id="sectorVal" class="hud-value">NEPTUNE</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">WARPS</span>
+        <span id="warpsVal" class="hud-value">2</span>
+      </div>
+      <div class="hud-group">
+        <span class="hud-label">SHIPS</span>
+        <div id="livesVal" class="hud-lives-icons" aria-label="Ships Remaining"></div>
+      </div>
+    </aside>
+
+    <main id="stage-container">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="startOverlay" class="overlay active">
+        <h1 class="game-title"><span>ORBITAL</span><span>VORTEX</span></h1>
+        <p class="subtitle">360° DEEP-SPACE ARCADE SHOOTER</p>
+        <div class="menu-options">
+          <button id="startBtn" class="primary-btn" type="button">INSERT COIN / START</button>
+        </div>
+        <div class="controls-legend">
+          <p><strong>DESKTOP:</strong> ◀ / ▶ ORBIT • SPACE FIRE • P PAUSE</p>
+          <p><strong>TOUCH:</strong> ON-SCREEN BUTTONS OR DRAG RING</p>
+        </div>
+      </div>
+
+      <div id="gameOverOverlay" class="overlay">
+        <h2 class="gameover-title">GAME OVER</h2>
+        <p class="final-score">FINAL SCORE: <span id="finalScoreVal">0</span></p>
+        <div class="menu-options">
+          <button id="restartBtn" class="primary-btn" type="button">PLAY AGAIN</button>
+        </div>
+      </div>
+    </main>
+
+    <aside id="hud-right" class="hud-panel">
+      <div class="hud-controls">
+        <button id="themeBtn" type="button" aria-label="Toggle UI Theme">UI: NEON</button>
+        <button id="modeBtn" type="button" aria-label="Toggle Screen Mode">MODE: SQUARE</button>
+        <button id="muteBtn" type="button" aria-label="Toggle Audio">SFX: ON</button>
+        <button id="pauseBtn" type="button" aria-label="Pause Game">PAUSE</button>
+        <button id="flipBtn" type="button">FLIP CONTROLS</button>
+        <button id="hapticBtn" type="button">HAPTICS: ON</button>
+        <button id="backBtn" type="button">◀ BACK</button>
+      </div>
+    </aside>
+
+    <footer id="touch-controls">
+      <div class="touch-pad-left">
+        <button id="touchLeft" class="touch-btn" type="button" aria-label="Move Left">◀</button>
+        <button id="touchRight" class="touch-btn" type="button" aria-label="Move Right">▶</button>
+      </div>
+      <div class="touch-pad-right">
+        <button id="touchFire" class="touch-btn fire-btn" type="button" aria-label="Fire Laser">FIRE</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="sprites.js"></script>
+  <script src="game.js"></script>
+  <script src="extras.js"></script>
+  <script>navigator.serviceWorker?.register('sw.js');</script>
+  <div class="app-version">v2612.01A</div>
+</body>
+</html>
