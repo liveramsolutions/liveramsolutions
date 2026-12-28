@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>WordUP! - Daily Word Challenge</title>
+    <!-- Created By Mark Livera 2026 -->
+    <link rel="stylesheet" href="../universalCSS/version.css">
+    <link rel="stylesheet" href="wordup.css">
+</head>
+<body>
+    <div id="sky" aria-hidden="true"></div>
+    <header>
+        <button id="back" type="button">&#8592; Back</button>
+        <div class="logo">Word<span>UP!</span></div>
+    </header>
+
+    <main id="menu">
+        <svg class="worm" viewBox="0 0 120 80" aria-hidden="true"><g fill="#84cc16" stroke="#3f6212" stroke-width="3"><circle cx="20" cy="62" r="13"/><circle cx="38" cy="56" r="15"/><circle cx="56" cy="60" r="16"/><circle cx="84" cy="38" r="28"/></g><g fill="#fff" stroke="#0f172a" stroke-width="3"><circle cx="74" cy="33" r="10"/><circle cx="98" cy="33" r="10"/></g><g fill="#0f172a"><circle cx="76" cy="34" r="4"/><circle cx="96" cy="34" r="4"/></g><path d="M74 51q12 10 24 0" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg>
+        <h1>Today’s puzzles</h1>
+        <button class="mode" type="button" data-mode="classic"><strong>Classic</strong><span>5 letters · 6 guesses</span><em></em></button>
+        <button class="mode" type="button" data-mode="six"><strong>Super Six</strong><span>6 letters · 7 guesses</span><em></em></button>
+    </main>
+
+    <main id="game" hidden>
+        <ul class="legend">
+            <li><i class="correct">&#10003;</i>Right spot</li>
+            <li><i class="present">&#8596;</i>Wrong spot</li>
+            <li><i class="absent">&#10005;</i>Not in word</li>
+        </ul>
+        <div id="board-wrap"><div id="board"></div></div>
+        <div id="status">
+            <svg class="worm" viewBox="0 0 120 80" aria-hidden="true"><g fill="#84cc16" stroke="#3f6212" stroke-width="3"><circle cx="20" cy="62" r="13"/><circle cx="38" cy="56" r="15"/><circle cx="56" cy="60" r="16"/><circle cx="84" cy="38" r="28"/></g><g fill="#fff" stroke="#0f172a" stroke-width="3"><circle cx="74" cy="33" r="10"/><circle cx="98" cy="33" r="10"/></g><g fill="#0f172a"><circle cx="76" cy="34" r="4"/><circle cx="96" cy="34" r="4"/></g><path d="M74 51q12 10 24 0" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/></svg>
+            <div id="message" role="status" aria-live="polite"></div>
+            <button id="other" type="button" hidden></button>
+        </div>
+        <div id="keyboard"></div>
+    </main>
+
+    <script src="words.js"></script>
+    <script src="wordup.js"></script>
+    <div class="app-version">v2609.01A</div>
+</body>
+</html>
