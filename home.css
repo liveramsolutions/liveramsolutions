@@ -161,7 +161,7 @@ p {
 }
 
 .grid + .grid .card:not(.card-blue) {
-  background: #0f3d1ea1;
+  background: #092211a1;
 }
 
 .card:hover {
