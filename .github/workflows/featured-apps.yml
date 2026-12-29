@@ -31,15 +31,9 @@ jobs:
           from datetime import datetime, timedelta, timezone
           from urllib.parse import unquote
 
-          categories = ['game', 'business', 'travel', 'special', 'tools']
+          categories = ['business', 'tools', 'travel', 'special', 'game']
           tag_map = {'game': 'game', 'business': 'business', 'travel': 'travel', 'special': 'special', 'calc': 'tools'}
-          header_class = {
-              'game': '',
-              'business': ' class="card-header-blue"',
-              'travel': ' class="card-header-gold"',
-              'special': ' class="card-header-purple"',
-              'tools': ' class="card-header-red"'
-          }
+          card_type = {'business': 'business', 'tools': 'calc', 'travel': 'travel', 'special': 'special', 'game': 'game'}
 
           preview = os.environ.get('PREVIEW_DATE', '').strip()
           if preview:
@@ -102,11 +96,9 @@ jobs:
               app = chosen.get(category)
               if not app:
                   continue
-              cards.append(f'''      <a href="{app["href"]}" class="card-link" target="_blank" rel="noopener">
-            <div class="card">
-              <h3{header_class[category]}>{app["title"]}</h3>
+              cards.append(f'''      <a href="{app["href"]}" class="card" data-type="{card_type[category]}" target="_blank" rel="noopener">
+              <h3>{app["title"]}</h3>
               <p>{app["desc"]}</p>
-            </div>
             </a>''')
           block = '\n'.join(cards)
 
