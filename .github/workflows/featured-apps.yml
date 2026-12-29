@@ -3,9 +3,6 @@ name: Featured apps
 on:
   schedule:
     - cron: '0 0 * * *'
-  push:
-    branches: [main]
-    paths: ['AppPage/index.html']
   workflow_dispatch:
     inputs:
       date:
@@ -25,6 +22,7 @@ jobs:
       - name: Pick featured apps
         env:
           PREVIEW_DATE: ${{ inputs.date }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           python3 - <<'PY'
           import os, re, subprocess
@@ -45,6 +43,17 @@ jobs:
           index = (now - anchor) // period
           start = anchor + index * period
           prev = start - period
+
+          if os.environ.get('EVENT_NAME') == 'schedule':
+              last = subprocess.run(
+                  ['git', 'log', '-1', '--format=%aI|%s',
+                   '--grep=^Update featured apps', '--grep=^Preview featured apps',
+                   '--', 'index.html'],
+                  capture_output=True, text=True).stdout.strip()
+              if last:
+                  when, subject = last.split('|', 1)
+                  if subject.startswith('Update') and datetime.fromisoformat(when) >= start:
+                      raise SystemExit(0)
 
           source = open('AppPage/index.html', encoding='utf-8').read()
           pattern = re.compile(r'<a href="([^"]+)" class="card-link" data-type="([^"]+)"[^>]*>.*?<h3>(.*?)</h3>\s*<p>(.*?)</p>', re.S)
@@ -109,8 +118,8 @@ jobs:
           open('index.html', 'w', encoding='utf-8').write(new)
           PY
       - name: Commit changes
+        env:
+          PREVIEW_DATE: ${{ inputs.date }}
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
-          git diff --cached --quiet || (git commit -m "Update featured apps" && git pull --rebase && git push)
+          git config user.email
