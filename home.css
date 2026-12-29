@@ -160,6 +160,10 @@ p {
   background: #0a163ca1;
 }
 
+.grid + .grid .card:not(.card-blue) {
+  background: #0f3d1ea1;
+}
+
 .card:hover {
   transform: translateY(-8px);
 }
