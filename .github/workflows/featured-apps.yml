@@ -1,0 +1,124 @@
+name: Featured apps
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  push:
+    branches: [main]
+    paths: ['AppPage/index.html']
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Preview date (YYYY-MM-DD), blank for today'
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  featured:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Pick featured apps
+        env:
+          PREVIEW_DATE: ${{ inputs.date }}
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          from datetime import datetime, timedelta, timezone
+          from urllib.parse import unquote
+
+          categories = ['game', 'business', 'travel', 'special', 'tools']
+          tag_map = {'game': 'game', 'business': 'business', 'travel': 'travel', 'special': 'special', 'calc': 'tools'}
+          header_class = {
+              'game': '',
+              'business': ' class="card-header-blue"',
+              'travel': ' class="card-header-gold"',
+              'special': ' class="card-header-purple"',
+              'tools': ' class="card-header-red"'
+          }
+
+          preview = os.environ.get('PREVIEW_DATE', '').strip()
+          if preview:
+              now = datetime.fromisoformat(preview).replace(tzinfo=timezone.utc)
+          else:
+              now = datetime.now(timezone.utc)
+          anchor = datetime(2026, 1, 5, tzinfo=timezone.utc)
+          period = timedelta(days=14)
+          index = (now - anchor) // period
+          start = anchor + index * period
+          prev = start - period
+
+          source = open('AppPage/index.html', encoding='utf-8').read()
+          pattern = re.compile(r'<a href="([^"]+)" class="card-link" data-type="([^"]+)"[^>]*>.*?<h3>(.*?)</h3>\s*<p>(.*?)</p>', re.S)
+
+          def history(folder):
+              out = subprocess.run(['git', 'log', '--format=%aI|%an', '--', folder],
+                                   capture_output=True, text=True).stdout.strip().splitlines()
+              rows = [line.split('|', 1) for line in out]
+              return [datetime.fromisoformat(d) for d, a in rows if 'github-actions' not in a]
+
+          apps = []
+          for href, types, title, desc in pattern.findall(source):
+              tags = {tag_map[t] for t in types.split() if t in tag_map}
+              if not tags:
+                  continue
+              folder = unquote(href).strip('/')
+              dates = history(folder)
+              apps.append({
+                  'href': href,
+                  'folder': folder,
+                  'tags': tags,
+                  'title': ' '.join(title.split()),
+                  'desc': ' '.join(desc.split()),
+                  'added': dates[-1] if dates else None,
+                  'updated': dates[0] if dates else None
+              })
+
+          def pick(pool):
+              fresh = [a for a in pool if a['added'] and prev <= a['added'] < start]
+              if fresh:
+                  return max(fresh, key=lambda a: a['added'])
+              changed = [a for a in pool if a['updated'] and prev <= a['updated'] < start]
+              if changed:
+                  return max(changed, key=lambda a: a['updated'])
+              return pool[index % len(pool)]
+
+          chosen = {}
+          used = set()
+          by_size = sorted(categories, key=lambda c: len([a for a in apps if c in a['tags']]))
+          for category in by_size:
+              pool = [a for a in apps if category in a['tags'] and a['folder'] not in used]
+              if pool:
+                  app = pick(pool)
+                  chosen[category] = app
+                  used.add(app['folder'])
+
+          cards = []
+          for category in categories:
+              app = chosen.get(category)
+              if not app:
+                  continue
+              cards.append(f'''      <a href="{app["href"]}" class="card-link" target="_blank" rel="noopener">
+            <div class="card">
+              <h3{header_class[category]}>{app["title"]}</h3>
+              <p>{app["desc"]}</p>
+            </div>
+            </a>''')
+          block = '\n'.join(cards)
+
+          html = open('index.html', encoding='utf-8').read()
+          new = re.sub(r'(<!-- FEATURED:START -->).*?(<!-- FEATURED:END -->)',
+                       lambda m: m.group(1) + '\n' + block + '\n      ' + m.group(2),
+                       html, flags=re.S)
+          open('index.html', 'w', encoding='utf-8').write(new)
+          PY
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || (git commit -m "Update featured apps" && git pull --rebase && git push)
