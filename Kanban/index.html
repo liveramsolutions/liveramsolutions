@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board | Offline-First Task Planner</title>
+        <!-- Created By Mark Livera 2026 -->
+  <link rel="stylesheet" href="../universalCSS/version.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="title-block">
+        <div class="badge">Local Storage &amp; Portable JSON</div>
+        <h1>Kanban Board</h1>
+      </div>
+
+      <div class="toolbar">
+        <input
+          type="search"
+          id="search-input"
+          class="search-input"
+          placeholder="Filter tasks..."
+          aria-label="Filter tasks"
+        />
+        <button type="button" id="new-task-btn" class="btn-primary">+ Add Task</button>
+        <button type="button" id="export-btn" class="btn-secondary">Export JSON</button>
+        <label class="btn-secondary file-label" for="import-input">
+          Import JSON
+          <input type="file" id="import-input" accept="application/json" hidden />
+        </label>
+      </div>
+    </header>
+
+    <!-- Board Columns -->
+    <section class="board-grid" aria-label="Kanban Columns">
+      <div class="column" data-status="todo">
+        <div class="column-header">
+          <div class="col-title">
+            <span class="status-dot todo"></span>
+            <h2>To Do</h2>
+          </div>
+          <span id="count-todo" class="count-pill">0</span>
+        </div>
+        <div id="list-todo" class="card-list" data-status="todo"></div>
+      </div>
+
+      <div class="column" data-status="doing">
+        <div class="column-header">
+          <div class="col-title">
+            <span class="status-dot doing"></span>
+            <h2>In Progress</h2>
+          </div>
+          <span id="count-doing" class="count-pill">0</span>
+        </div>
+        <div id="list-doing" class="card-list" data-status="doing"></div>
+      </div>
+
+      <div class="column" data-status="done">
+        <div class="column-header">
+          <div class="col-title">
+            <span class="status-dot done"></span>
+            <h2>Done</h2>
+          </div>
+          <span id="count-done" class="count-pill">0</span>
+        </div>
+        <div id="list-done" class="card-list" data-status="done"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Task Modal -->
+  <dialog id="task-modal" class="modal">
+    <form id="task-form" method="dialog" class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">New Task</h2>
+        <button type="button" id="close-modal-btn" class="icon-close" aria-label="Close modal">&times;</button>
+      </div>
+
+      <input type="hidden" id="task-id" />
+
+      <div class="field">
+        <label for="task-title">Task Title</label>
+        <input type="text" id="task-title" required placeholder="e.g., Renew vehicle registration" />
+      </div>
+
+      <div class="field">
+        <label for="task-desc">Notes (Optional)</label>
+        <textarea id="task-desc" rows="3" placeholder="Add extra details or links..."></textarea>
+      </div>
+
+      <div class="form-row two-col">
+        <div class="field">
+          <label for="task-priority">Priority</label>
+          <select id="task-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="task-due">Due Date (Optional)</label>
+          <input type="date" id="task-due" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="task-status">Column</label>
+        <select id="task-status">
+          <option value="todo">To Do</option>
+          <option value="doing">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+        <button type="submit" class="btn-primary">Save Task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+  <div class="app-version">v2612.01A</div>
+</body>
+</html>
