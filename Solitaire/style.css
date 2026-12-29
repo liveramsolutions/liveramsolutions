@@ -1,0 +1,612 @@
+/* ==========================================================================
+   CardVault Solitaire — Full-Viewport Felt Table & 4 Deck Themes (style.css)
+   Scales cleanly across mobile, tablet, laptop, and widescreen monitors with
+   zero wasted viewport space.
+   ========================================================================== */
+
+:root {
+  --bg-header: #0b131e;
+  --bg-felt-center: #124734;
+  --bg-felt-edge: #08261c;
+  --slot-border: rgba(255, 255, 255, 0.2);
+  --slot-bg: rgba(0, 0, 0, 0.18);
+
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+  --accent: #f59e0b;
+  --primary: #10b981;
+  --primary-hover: #059669;
+
+  /* Dynamic Card Sizing (Adapts automatically to Klondike 7-col vs Spider 10-col & viewport size) */
+  --cols: 7;
+  --col-gap: clamp(5px, 1.1vw, 18px);
+  --table-max-w: 1540px;
+  --card-w: clamp(34px, min(calc((min(96vw, var(--table-max-w)) - (var(--cols) - 1) * var(--col-gap)) / var(--cols)), 16vh), 170px);
+  --card-h: calc(var(--card-w) * 1.4);
+  --card-radius: clamp(4px, calc(var(--card-w) * 0.08), 11px);
+
+  /* Card Face & Back Theme Defaults (Royal Classic) */
+  --card-face-bg: #ffffff;
+  --card-face-border: #cbd5e1;
+  --suit-red: #dc2626;
+  --suit-black: #0f172a;
+  --card-back-base: #1e3a8a;
+  --card-back-accent: #3b82f6;
+  --card-back-border: #f8fafc;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --transition: 140ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ==========================================================================
+   4 Selectable Card Deck Designs
+   ========================================================================== */
+body.theme-classic {
+  --card-face-bg: #ffffff;
+  --card-face-border: #cbd5e1;
+  --suit-red: #dc2626;
+  --suit-black: #0f172a;
+  --card-back-base: #1d4ed8;
+  --card-back-accent: #60a5fa;
+  --card-back-border: #ffffff;
+}
+
+body.theme-obsidian {
+  --card-face-bg: #141923;
+  --card-face-border: #334155;
+  --suit-red: #fb7185;
+  --suit-black: #f8fafc;
+  --card-back-base: #090d16;
+  --card-back-accent: #eab308;
+  --card-back-border: #ca8a04;
+}
+
+body.theme-crimson {
+  --card-face-bg: #fdf8ee;
+  --card-face-border: #d6c7b2;
+  --suit-red: #9f1239;
+  --suit-black: #292524;
+  --card-back-base: #881337;
+  --card-back-accent: #fda4af;
+  --card-back-border: #fef3c7;
+}
+
+body.theme-botanical {
+  --card-face-bg: #f4fbf7;
+  --card-face-border: #a7f3d0;
+  --suit-red: #e11d48;
+  --suit-black: #064e3b;
+  --card-back-base: #065f46;
+  --card-back-accent: #34d399;
+  --card-back-border: #ecfdf5;
+}
+
+/* ==========================================================================
+   Base Reset & Full-Viewport Frame
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-light);
+  background: radial-gradient(circle at 50% 25%, var(--bg-felt-center) 0%, var(--bg-felt-edge) 100%);
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+/* ==========================================================================
+   Top Command Header
+   ========================================================================== */
+.app-header {
+  background: var(--bg-header);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.header-inner {
+  width: 100%;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 8px clamp(10px, 2vw, 28px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #10b981, #047857);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.control-group,
+.hud-strip,
+.action-strip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.select-control {
+  background: #162234;
+  color: #f8fafc;
+  border: 1px solid #2d3f59;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.select-control:focus {
+  outline: 2px solid var(--primary);
+}
+
+.hud-pill {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 4px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.hud-k {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.hud-v {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #03150e;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #34d399;
+}
+
+.btn-secondary {
+  background: #1a273b;
+  color: #f8fafc;
+  border-color: #334155;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: #283954;
+}
+
+.btn-secondary.is-muted {
+  color: #94a3b8;
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.btn-accent {
+  background: var(--accent);
+  color: #1c1917;
+  animation: pulseGlow 1.5s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.5); }
+  50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+}
+
+/* ==========================================================================
+   Full-Viewport Felt Table Arena
+   ========================================================================== */
+.table-viewport {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: clamp(10px, 1.8vh, 22px) clamp(8px, 2vw, 28px);
+  overflow: hidden;
+  position: relative;
+}
+
+.card-table {
+  width: 100%;
+  max-width: calc(var(--cols) * var(--card-w) + (var(--cols) - 1) * var(--col-gap));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2vh, 24px);
+}
+
+.card-table.mode-klondike {
+  --cols: 7;
+}
+
+.card-table.mode-spider {
+  --cols: 10;
+}
+
+:root:has(.card-table.mode-spider) {
+  --cols: 10;
+}
+
+/* Top Row (Stock, Waste, Foundations) */
+.top-deck-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--col-gap);
+  flex-shrink: 0;
+}
+
+.deck-cluster-left,
+.foundations-cluster {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--col-gap);
+}
+
+.card-slot {
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--card-radius);
+  border: 2px dashed var(--slot-border);
+  background: var(--slot-bg);
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.stock-slot {
+  cursor: pointer;
+}
+
+.stock-slot:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.slot-glyph {
+  font-size: calc(var(--card-w) * 0.34);
+  color: rgba(255, 255, 255, 0.32);
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.waste-slot {
+  border-color: transparent;
+  background: transparent;
+}
+
+/* Tableau Columns */
+.tableau-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--card-w));
+  justify-content: space-between;
+  gap: var(--col-gap);
+  min-height: 0;
+}
+
+.tableau-col {
+  width: var(--card-w);
+  height: 100%;
+  position: relative;
+  border-radius: var(--card-radius);
+}
+
+.tableau-col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--card-radius);
+  border: 2px dashed rgba(255, 255, 255, 0.14);
+  background: rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Playing Card Rendering (Crisp Vector Typography + Theme Backs)
+   ========================================================================== */
+.playing-card {
+  width: var(--card-w);
+  height: var(--card-h);
+  border-radius: var(--card-radius);
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.38);
+  transition: transform 90ms ease, box-shadow 90ms ease;
+  touch-action: none;
+}
+
+.playing-card.face-up {
+  background: var(--card-face-bg);
+  border: 1.5px solid var(--card-face-border);
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(3px, calc(var(--card-w) * 0.065), 9px);
+}
+
+.playing-card.face-up:hover {
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+}
+
+.playing-card.suit-red {
+  color: var(--suit-red);
+}
+
+.playing-card.suit-black {
+  color: var(--suit-black);
+}
+
+/* Card Corner & Center Art */
+.card-corner-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  line-height: 1;
+  font-weight: 800;
+  font-size: clamp(11px, calc(var(--card-w) * 0.21), 25px);
+}
+
+.card-suit-mini {
+  font-size: clamp(10px, calc(var(--card-w) * 0.19), 22px);
+}
+
+.card-center-pip {
+  align-self: center;
+  font-size: clamp(18px, calc(var(--card-w) * 0.44), 56px);
+  line-height: 1;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Card Back Design */
+.playing-card.face-down {
+  background-color: var(--card-back-base);
+  border: 2px solid var(--card-back-border);
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 6px,
+      rgba(255, 255, 255, 0.08) 6px,
+      rgba(255, 255, 255, 0.08) 12px
+    ),
+    radial-gradient(circle at 50% 50%, var(--card-back-accent) 0%, transparent 72%);
+  cursor: default;
+}
+
+.playing-card.face-down::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: calc(var(--card-radius) - 3px);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  pointer-events: none;
+}
+
+/* Hint Highlight Ring */
+.playing-card.hint-glow,
+.card-slot.hint-glow,
+.tableau-col.hint-glow::before {
+  outline: 3px solid #fbbf24;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.85);
+}
+
+/* Floating Drag Layer */
+.drag-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.drag-layer .playing-card {
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================================================
+   Victory Modal
+   ========================================================================== */
+.victory-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 12, 9, 0.78);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 150;
+}
+
+.victory-card {
+  background: #0f172a;
+  border: 1.5px solid #10b981;
+  border-radius: 18px;
+  padding: 26px 28px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+}
+
+.victory-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.victory-card h2 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.victory-card p {
+  font-size: 0.86rem;
+  color: #cbd5e1;
+  margin-bottom: 16px;
+}
+
+.victory-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: #070d17;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+.victory-stats span {
+  display: block;
+  font-size: 0.7rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.victory-stats strong {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  color: #34d399;
+}
+
+.victory-card .btn {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Compact Mobile & Tablet Adjustments
+   ========================================================================== */
+@media (max-width: 780px) {
+  .brand-subtitle,
+  .hide-mobile {
+    display: none;
+  }
+
+  .header-inner {
+    padding-top: 6px;
+    padding-bottom: 6px;
+    gap: 6px;
+  }
+
+  .select-control {
+    padding: 5px 7px;
+    font-size: 0.72rem;
+  }
+
+  .btn {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+}
+
+.card-court {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  margin-top: 2px;
+  object-fit: contain;
+  pointer-events: none;
+}

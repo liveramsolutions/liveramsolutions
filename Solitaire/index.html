@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>CardVault Solitaire — Klondike &amp; Spider Solitaire Suite</title>
+  <meta name="description" content="Zero-ad, full-viewport Klondike &amp; Spider Solitaire (1, 2, and 4 suits) with 4 selectable card deck themes, synthesized card audio with mute toggle, unlimited undo, and smart hints." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="sound-engine.js" defer></script>
+  <script src="solitaire-engine.js" defer></script>
+  <script src="court-art.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body class="theme-classic">
+  <!-- Top Command Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <button type="button" id="btnBack" class="btn btn-secondary">&#8592; Back</button>
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C9.5 6 4 9.5 4 14a4.5 4.5 0 0 0 7.2 3.6c-.4 1.5-1.2 2.9-2.2 3.9h6c-1-1-1.8-2.4-2.2-3.9A4.5 4.5 0 0 0 20 14c0-4.5-5.5-8-8-12z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">CardVault</h1>
+          <p class="brand-subtitle">Klondike &amp; Spider Solitaire</p>
+        </div>
+      </div>
+
+      <!-- Mode & Deck Theme Selectors -->
+      <div class="control-group">
+        <label for="gameModeSelect" class="sr-only">Game Mode</label>
+        <select id="gameModeSelect" class="select-control" aria-label="Choose Solitaire mode">
+          <option value="klondike-1">Klondike • Draw 1</option>
+          <option value="klondike-3">Klondike • Draw 3</option>
+          <option value="spider-1">Spider • 1 Suit (Relaxed)</option>
+          <option value="spider-2">Spider • 2 Suits (Standard)</option>
+          <option value="spider-4">Spider • 4 Suits (Classic)</option>
+        </select>
+
+        <!-- 4 Selectable Card Deck Themes -->
+        <label for="deckThemeSelect" class="sr-only">Card Deck Design</label>
+        <select id="deckThemeSelect" class="select-control" aria-label="Choose card deck design">
+          <option value="classic">Deck: Royal Classic</option>
+          <option value="obsidian">Deck: Midnight Obsidian</option>
+          <option value="crimson">Deck: Vintage Crimson</option>
+          <option value="botanical">Deck: Emerald Botanical</option>
+        </select>
+      </div>
+
+      <!-- Live HUD Metrics -->
+      <div class="hud-strip" aria-live="polite">
+        <div class="hud-pill">
+          <span class="hud-k">Score</span>
+          <strong class="hud-v" id="hudScore">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-k">Moves</span>
+          <strong class="hud-v" id="hudMoves">0</strong>
+        </div>
+        <div class="hud-pill">
+          <span class="hud-k">Time</span>
+          <strong class="hud-v" id="hudTime">00:00</strong>
+        </div>
+        <div class="hud-pill hide-mobile">
+          <span class="hud-k">Wins</span>
+          <strong class="hud-v" id="hudWins">0</strong>
+        </div>
+      </div>
+
+      <!-- Action Buttons + Audio Mute Switch -->
+      <div class="action-strip">
+        <button type="button" id="btnMuteToggle" class="btn btn-secondary btn-sm btn-icon-toggle" aria-pressed="false" title="Toggle card sound effects">
+          <svg id="iconSoundOn" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="iconSoundOff" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+          <span id="muteLabel">Sound</span>
+        </button>
+        <button type="button" id="btnAutoComplete" class="btn btn-accent btn-sm hidden">
+          Auto-Finish
+        </button>
+        <button type="button" id="btnUndo" class="btn btn-secondary btn-sm" title="Undo last move (Ctrl+Z)" disabled>
+          Undo
+        </button>
+        <button type="button" id="btnHint" class="btn btn-secondary btn-sm" title="Highlight a valid move">
+          Hint
+        </button>
+        <button type="button" id="btnNewDeal" class="btn btn-primary btn-sm">
+          New Deal
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Viewport Felt Table Arena -->
+  <main class="table-viewport">
+    <div id="cardTable" class="card-table mode-klondike" aria-label="Solitaire playing table">
+      <!-- Top Row: Stock, Waste / Completed Sets, and Foundations -->
+      <div class="top-deck-row" id="topDeckRow">
+        <div class="deck-cluster-left">
+          <div id="stockSlot" class="card-slot stock-slot" role="button" tabindex="0" aria-label="Deal from stock pile">
+            <span class="slot-glyph">&#8635;</span>
+          </div>
+          <div id="wasteSlot" class="card-slot waste-slot" aria-label="Waste pile"></div>
+        </div>
+
+        <div class="foundations-cluster" id="foundationsContainer" aria-label="Foundation piles"></div>
+      </div>
+
+      <!-- Tableau Columns (7 for Klondike, 10 for Spider) -->
+      <div class="tableau-row" id="tableauContainer" aria-label="Tableau columns"></div>
+    </div>
+
+    <!-- Drag Layer (Floats active dragged card stack smoothly above table) -->
+    <div id="dragLayer" class="drag-layer hidden" aria-hidden="true"></div>
+
+    <!-- Victory Overlay -->
+    <div id="victoryModal" class="victory-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="victoryTitle">
+      <div class="victory-card">
+        <span class="victory-badge">Deck Cleared!</span>
+        <h2 id="victoryTitle">Solitaire Victory!</h2>
+        <p id="victorySummary">Completed in 02:14 with 86 moves and 640 points.</p>
+        <div class="victory-stats">
+          <div>
+            <span>Final Score</span>
+            <strong id="vicScore">640</strong>
+          </div>
+          <div>
+            <span>Total Wins</span>
+            <strong id="vicWins">1</strong>
+          </div>
+        </div>
+        <button type="button" id="btnPlayAgain" class="btn btn-primary">
+          Deal Next Game
+        </button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
