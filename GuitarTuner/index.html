@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-AU" translate="no" class="notranslate">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="google" content="notranslate" />
+  <title>POCKET TUNER</title>
+  <!-- Created By Mark Livera 2026 -->
+  <link rel="stylesheet" href="../universalCSS/version.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=M+PLUS+Rounded+1c:wght@700;900&display=swap">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="screentone-bg" aria-hidden="true"></div>
+
+  <main class="manga-page">
+    <header class="header-panel">
+      <h1>POCKET TUNER</h1>
+      <p class="jp-stamp" lang="ja">チューナー</p>
+    </header>
+
+    <section class="control-bar" aria-label="Tuner controls">
+      <select id="tuning-select" aria-label="Tuning">
+        <option value="standard" selected>Standard (E A D G B E)</option>
+        <option value="dropD">Drop D (D A D G B E)</option>
+        <option value="halfStep">Half-step down (Eb Ab Db Gb Bb Eb)</option>
+        <option value="openG">Open G (D G D G B D)</option>
+        <option value="chromatic">Chromatic (any note)</option>
+      </select>
+      <button type="button" id="mic-btn" class="manga-btn">▶ Start mic</button>
+    </section>
+
+    <section id="meter-panel" class="meter-panel" data-mood="idle" aria-label="Pitch meter">
+      <div class="speed-lines" aria-hidden="true"></div>
+      <div class="sfx-badge" aria-hidden="true" lang="ja">ジャーン!</div>
+      <div class="speech-bubble"><span id="status-text" aria-live="polite">Press Start mic, or tap a string!</span></div>
+
+      <div class="stage">
+        <svg class="mascot" viewBox="0 0 100 100" aria-hidden="true">
+          <path class="face" d="M14 50Q14 90 50 92Q86 90 86 50Q86 16 50 16T14 50Z"/>
+          <path class="hair" d="M10 54Q4 8 50 6Q98 8 90 54L78 32L72 46L60 27L50 44L40 27L27 47L22 32Z"/>
+          <g class="m m-idle"><path d="M28 60h14M58 60h14M44 77h12"/></g>
+          <g class="m m-flat"><path d="M28 63q7-8 14 0M58 63q7-8 14 0M42 80q8-9 16 0"/><path class="drop" d="M82 40q9 14 0 16t0-16"/></g>
+          <g class="m m-sharp"><path d="M29 54l13 7-13 7M71 54l-13 7 13 7M40 79l5-4 5 4 5-4 5 4"/></g>
+          <g class="m m-tuned"><path d="M28 62q7-11 14 0M58 62q7-11 14 0"/><path class="mouth" d="M39 72h22q-2 14-11 14t-11-14Z"/></g>
+        </svg>
+        <div class="note-box">
+          <span id="note-name" class="note-name">--</span><span id="note-octave" class="note-octave"></span>
+        </div>
+      </div>
+
+      <div class="freq-readout"><span id="freq-display">0.0 Hz</span><span id="cents-display">0 cents</span></div>
+
+      <div class="gauge-wrap" role="img" aria-label="Cents deviation gauge">
+        <div class="gauge-track">
+          <div class="sweet-spot"></div>
+          <div id="gauge-needle" class="gauge-needle"></div>
+        </div>
+        <div class="gauge-labels"><span>♭ Flat</span><span>Sharp ♯</span></div>
+      </div>
+    </section>
+
+    <section id="string-buttons" class="string-grid" aria-label="Tap a string to hear it"></section>
+  </main>
+
+  <a class="credit" href="sounds/CREDITS.txt">Guitar samples: N. P. Brosowsky, CC BY 3.0</a>
+
+  <!-- Split Modular JS Files -->
+  <script src="tunings.js"></script>
+  <script src="pitch-detector.js"></script>
+  <script src="app.js"></script>
+  <div class="app-version">v2612.01A</div>
+</body>
+</html>
