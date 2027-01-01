@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔋Solar Battery vs 💰Investment</title>
+    <!-- Created By Mark Livera 2026 -->
+     <link rel="stylesheet" href="../universalCSS/version.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>🔋Solar Battery vs 💰Investment Tracker</h1>
+        <p>Compare battery loan amortization, active investment erosion, and baseline grid-only annual expenditures side by side</p>
+        <p>Are you truly better off with a solar battery system? Remember the Warranty is usually 10 years and replacement is recommended by 15 years.</p>
+    </header>
+
+    <div class="grid">
+        <div class="card">
+            <h2 style="margin-top:0; font-size:1.1rem; border-bottom:1px solid #e2e8f0; padding-bottom:10px; color:var(--primary);">Configuration Engine</h2>
+            
+            <div class="form-group">
+                <label for="regionSelect">Postcode Region Selector</label>
+                <select id="regionSelect" onchange="calculateMatrix()">
+                    <option value="vic" selected>Victoria (VIC - 3000+)</option>
+                    <option value="nsw">New South Wales (NSW - 2000+)</option>
+                    <option value="qld">Queensland (QLD - 4000+)</option>
+                    <option value="sa">South Australia (SA - 5000+)</option>
+                    <option value="wa">Western Australia (WA - 6000+)</option>
+                    <option value="tas">Tasmania (TAS - 7000+)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="batterySize">Battery Size (kWh)</label>
+                <input type="number" id="batterySize" value="10" min="2" max="30" step="0.5" oninput="calculateMatrix()">
+            </div>
+            <div class="form-group">
+                <label for="batteryCost">System Cost Quote ($)</label>
+                <input type="number" id="batteryCost" value="0" placeholder="0 = Auto-calculate ($1,100/kWh)" oninput="calculateMatrix()">
+            </div>
+            <div class="form-group">
+                <label for="solarSize">Solar Array Size (kW)</label>
+                <input type="number" id="solarSize" value="6.6" min="0" max="30" step="0.1" oninput="calculateMatrix()">
+            </div>
+            <div class="form-group">
+                <label for="inverterSize">Inverter Size (kW)</label>
+                <input type="number" id="inverterSize" value="5.0" min="0" max="20" step="0.1" oninput="calculateMatrix()">
+            </div>
+            <div class="toggle-group">
+                <span class="toggle-label">Grid Connection Attached</span>
+                <label class="switch">
+                    <input type="checkbox" id="gridToggle" checked onchange="calculateMatrix()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="toggle-group">
+                <span class="toggle-label">Forfeit FiT (Divert Exports)</span>
+                <label class="switch">
+                    <input type="checkbox" id="fitToggle" checked onchange="calculateMatrix()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="summary-banner">
+                <strong>Active Financial Metrics:</strong><br>
+                • Share Index Rate: <span id="lblShare">7.5%</span> p.a. <span id="lblShareTag">(Default)</span><br>
+                • HISA Rate: <span id="lblHisa">4.50%</span> p.a. <span id="lblHisaTag">(Default)</span><br>
+                • Tariff Inflation Escalator: 5.0% p.a.<br>
+                • Investment Track: Deducts yearly grid-only bill from HISA and Share accounts, then applies interest to remaining balances.
+            </div>
+        </div>
+
+        <div class="card">
+            <h2 style="margin-top:0; font-size:1.1rem; border-bottom:1px solid #e2e8f0; padding-bottom:10px; color:var(--primary);">
+                15-Year Asset Value Comparison Matrix
+            </h2>
+            <div class="table-wrapper">
+                <table id="matrixTable">
+                    <thead>
+                        <tr>
+                            <th>Timeline</th>
+                            <th class="text-right bill-column">Yearly Grid-Only Bill</th>
+                            <th class="text-right">Battery Path (Remaining Balance)</th>
+                            <th class="text-right">HISA Account (Net Balance)</th>
+                            <th class="text-right">Shares Account (Net Balance)</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <footer class="disclaimer">
+        <p><strong>Disclaimer:</strong> This tool provides general information and estimates only. It is not financial, tax or investment advice. Results depend on assumptions (regional averages, a 5% yearly tariff increase, and either a default battery price or your quote) and actual outcomes will vary. Share returns use the trailing 12-month return of an ASX 200 ETF, and the HISA rate is based on the RBA cash rate; past performance is not a guide to future returns. Rates are refreshed automatically from third-party sources and may be out of date or unavailable, in which case default rates are used. Get quotes from installers and consider speaking to a licensed adviser before making a decision.</p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+<div class="app-version">v2605.01A</div>
+</body>
+</html>
