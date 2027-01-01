@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Payment | Modern AU Mortgage Tool</title>
+    <!-- Created by LiveramSolutions 2026 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../universalCSS/version.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-900 antialiased p-4 md:p-10">
+
+    <div class="max-w-7xl mx-auto page-container w-full">
+
+        <!-- Navigation -->
+        <nav class="flex justify-between items-center mb-10 flex-shrink-0">
+            <div class="flex items-center gap-2">
+                <img src="favicon.ico" alt="Logo" class="w-10 h-10 rounded-xl">
+                <span class="text-2xl font-extrabold tracking-tight text-amber-400">Mortgage Payment.</span>
+            </div>
+            <div class="flex flex-wrap justify-end gap-2">
+                <a href="../index.html" class="text-sm font-semibold bg-[#0a0ae6] text-[#fbbf24] px-5 py-2.5 rounded-full border border-[#fbbf24] shadow-sm hover:shadow-md hover:bg-[#0808b8] transition">
+                    &larr; Back
+                </a>
+                <button onclick="resetCalculator()" class="text-sm font-semibold bg-white px-5 py-2.5 rounded-full border shadow-sm hover:shadow-md transition">
+                    Reset
+                </button>
+                <button onclick="downloadCSV()" class="text-sm font-semibold bg-white px-5 py-2.5 rounded-full border shadow-sm hover:shadow-md transition">
+                    Export CSV
+                </button>
+            </div>
+        </nav>
+
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-8 calculator-grid">
+
+            <!-- Sidebar -->
+            <aside class="xl:col-span-4 space-y-6">
+                <div class="glass-card p-8">
+                    <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                        <span class="w-1.5 h-6 accent-gradient rounded-full"></span>
+                        Loan Details
+                    </h2>
+
+                    <div class="space-y-5">
+
+                        <div>
+                            <label for="loanAmount" class="text-[10px] uppercase font-bold text-slate-400">Loan Amount</label>
+                            <input type="number" id="loanAmount" min="0" value="650000" oninput="calculate()" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-50 font-semibold outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="rate" class="text-[10px] uppercase font-bold text-slate-400">Rate (%)</label>
+                                <input type="number" id="rate" min="0" step="0.01" value="6.90" oninput="calculate()" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-50 font-semibold outline-none">
+                            </div>
+
+                            <div>
+                                <label for="futureRate" class="text-[10px] uppercase font-bold text-red-500">Compare Rate (%)</label>
+                                <input type="number" id="futureRate" min="0" step="0.01" value="7.10" oninput="calculate()" class="w-full mt-1 px-4 py-3 rounded-xl bg-red-50 text-red-700 border-red-100 font-semibold outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label for="extra" class="text-[10px] uppercase font-bold text-slate-400">Extra ($/p)</label>
+                                <input type="number" id="extra" min="0" value="0" oninput="calculate()" class="w-full mt-1 px-4 py-3 rounded-xl bg-emerald-50 text-emerald-700 border-emerald-100 font-semibold outline-none">
+                            </div>
+
+                            <div>
+                                <label for="years" class="text-[10px] uppercase font-bold text-slate-400">Years</label>
+                                <input type="number" id="years" min="0" value="30" oninput="calculate()" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-50 font-semibold outline-none">
+                            </div>
+
+                            <div class="col-span-2">
+                                <label for="checkYear" class="text-[10px] uppercase font-bold text-slate-400"><span class="label-long">Principal Balance After (Years)</span><span class="label-short">Balance After (Yrs)</span></label>
+                                <input type="number" id="checkYear" min="0" value="5" oninput="calculate()" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-50 font-semibold outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="freq" class="text-[10px] uppercase font-bold text-slate-400">Frequency</label>
+                            <select id="freq" onchange="calculate()" class="w-full mt-1 px-4 py-3 rounded-xl bg-slate-50 font-semibold outline-none">
+                                <option value="12">Monthly</option>
+                                <option value="26">Fortnightly</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="xl:col-span-8 space-y-8 calculator-main">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 flex-shrink-0">
+
+                    <div class="accent-gradient p-6 rounded-3xl text-white shadow-2xl shadow-blue-500/20">
+                        <p class="text-[10px] font-bold uppercase opacity-70 mb-1">Repayment</p>
+                        <h3 class="text-xl lg:text-2xl font-black break-words leading-tight" id="outPay">$0</h3>
+                        <p class="text-[10px]" id="outFreqLabel">per month</p>
+                    </div>
+
+                    <div class="bg-red-600 p-6 rounded-3xl text-white shadow-xl">
+                        <p class="text-[10px] font-bold uppercase opacity-70 mb-1">Repay at Compare Rate</p>
+                        <h3 class="text-xl lg:text-2xl font-black break-words leading-tight" id="outFuturePay">$0</h3>
+                        <p class="text-[10px]" id="outFutureDiff">$0 more</p>
+                    </div>
+
+                    <div class="glass-card p-6">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Interest Saved</p>
+                        <h3 class="text-2xl font-black text-emerald-600" id="outInterestSaved">$0</h3>
+                    </div>
+
+                    <div class="glass-card p-6">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Time Saved</p>
+                        <h3 class="text-2xl font-black text-blue-600" id="outTimeSaved">0y 0m</h3>
+                    </div>
+
+                    <div class="glass-card p-6">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Total Interest</p>
+                        <h3 class="text-2xl font-black text-red-500" id="outTotalInterest">$0</h3>
+                    </div>
+
+                    <div class="glass-card p-6">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Total Cost</p>
+                        <h3 class="text-2xl font-black text-slate-900" id="outTotalCost">$0</h3>
+                    </div>
+
+                    <div class="glass-card p-6">
+                        <p class="text-[10px] font-bold text-slate-400 uppercase mb-1">Principal Balance After</p>
+                        <h3 class="text-2xl font-black text-blue-600" id="outBalance">$0</h3>
+                    </div>
+
+                </div>
+
+                <div class="glass-card p-8 chart-card">
+                    <h2 class="text-lg font-bold mb-6 flex-shrink-0">Amortisation Schedule</h2>
+
+                    <div class="chart-container">
+                        <canvas id="loanChart"></canvas>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+<script src="loan.js"></script>
+<div class="app-version">v2026.05A</div>
+</body>
+</html>
