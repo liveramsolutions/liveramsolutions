@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Landed Cost Calculator</title>
+    <!-- Created by Mark Livera 2026 -->
+    <link rel="stylesheet" href="../universalCSS/version.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <a class="back" href="../index.html">&larr; Back</a>
+        <h1>Landed Cost Calculator</h1>
+    </header>
+    <main>
+        <aside class="card">
+            <h2>Shipment costs</h2>
+            <label>Transport &amp; insurance ($)<input type="number" id="freight" min="0" step="any" placeholder="0.00"></label>
+            <div class="row">
+                <label>Duty rate (%)<input type="number" id="duty" min="0" step="any" value="5"></label>
+                <label>Tax/VAT/GST (%)<input type="number" id="tax" min="0" step="any" value="10"></label>
+            </div>
+            <label>Allocate transport &amp; insurance
+                <select id="method">
+                    <option value="value">By value</option>
+                    <option value="weight">By weight</option>
+                    <option value="volume">By volume (cubic size)</option>
+                    <option value="qty">By quantity (unit count)</option>
+                </select>
+            </label>
+            <p id="hint" class="hint"></p>
+
+            <button type="button" id="openForm">Add item</button>
+        </aside>
+
+        <section class="card results">
+            <p id="warning" class="warning" hidden></p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>SKU / name</th><th>Qty</th><th>Unit cost</th><th>Value</th><th>Transport</th><th>Duty</th><th>Tax</th><th>Landed total</th><th>Landed / unit</th><th></th></tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+                <p id="empty" class="hint">Add your first item to see its landed cost.</p>
+            </div>
+            <dl class="totals">
+                <div><dt>Units</dt><dd id="tQty"></dd></div>
+                <div><dt>Goods value</dt><dd id="tValue"></dd></div>
+                <div><dt>Transport</dt><dd id="tFreight"></dd></div>
+                <div><dt>Duty</dt><dd id="tDuty"></dd></div>
+                <div><dt>Tax</dt><dd id="tTax"></dd></div>
+                <div class="grand"><dt>Total landed cost</dt><dd id="tTotal"></dd></div>
+            </dl>
+            <button type="button" id="clear" class="secondary">Clear all items</button>
+        </section>
+    </main>
+    <dialog id="dialog">
+            <form id="itemForm">
+                <h2 id="formTitle">Add item</h2>
+                <label>SKU / name<input id="name" required></label>
+                <div class="row">
+                    <label>Qty<input type="number" id="qty" min="1" step="1" required></label>
+                    <label>Unit cost ($)<input type="number" id="cost" min="0" step="any" required></label>
+                </div>
+                <label>Weight per unit (kg)<input type="number" id="weight" min="0" step="any"></label>
+                <div class="row three">
+                    <label>Length (cm)<input type="number" id="len" min="0" step="any"></label>
+                    <label>Width (cm)<input type="number" id="wid" min="0" step="any"></label>
+                    <label>Height (cm)<input type="number" id="hei" min="0" step="any"></label>
+                </div>
+                <div class="row">
+                    <button type="button" id="cancel" class="secondary">Cancel</button>
+                    <button type="submit" id="submit">Add item</button>
+                </div>
+            </form>
+    </dialog>
+    <div class="app-version">v2605.01A</div>
+    <script src="script.js"></script>
+</body>
+</html>
