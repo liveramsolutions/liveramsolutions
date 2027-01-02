@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aura GIF Maker</title>
+<!-- Created by Mark Liveram 2027 -->
+<link rel="stylesheet" href="../universalCSS/version.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="btn back" href="../">‹ Back</a>
+  <h1>Aura GIF Maker</h1>
+  <p id="status" role="status">Loading engine…</p>
+  <p class="about">Turn a short clip from any video into a GIF. Choose a video, set the start and length, then press Make GIF. Your video stays on your device.</p>
+</header>
+<main>
+  <section class="stage">
+    <label id="drop" class="screen">
+      <input id="file" type="file" accept="video/*">
+      <span id="hint"><b>Drop a video here</b>or tap to choose one. It stays on your device.</span>
+      <video id="video" controls playsinline muted hidden></video>
+      <img id="gif" alt="Your finished GIF" hidden>
+    </label>
+    <p id="info">No video loaded</p>
+  </section>
+  <aside>
+    <button id="pick" class="btn">Choose video</button>
+    <div class="row">
+      <label>Start (seconds)<input id="start" type="number" min="0" step="0.1" value="0"></label>
+      <label>Length (seconds)<input id="length" type="number" min="0.5" max="30" step="0.5" value="5"></label>
+    </div>
+    <button id="mark" class="btn" disabled>Start at current frame</button>
+    <div class="row">
+      <label>Frame rate<select id="fps">
+        <option value="10">10 FPS (small)</option>
+        <option value="20" selected>20 FPS (smooth)</option>
+        <option value="25">25 FPS (smoothest)</option>
+      </select></label>
+      <label>Longest side<select id="size">
+        <option value="320">320 px</option>
+        <option value="480" selected>480 px</option>
+        <option value="720">720 px</option>
+      </select></label>
+    </div>
+    <button id="make" class="btn primary" disabled>Make GIF</button>
+    <button id="cancel" class="btn" hidden>Cancel</button>
+    <progress id="bar" max="100" value="0" aria-label="Conversion progress"></progress>
+    <a id="save" class="btn primary" hidden>Download GIF</a>
+  </aside>
+</main>
+<script src="script.js"></script>
+<div class="app-version">v2701.02B</div>
+</body>
+</html>
