@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Currency Converter | Live AUD &amp; Global Exchange Rates</title>
+        <!-- Created By Mark Livera 2026 -->
+  <link rel="stylesheet" href="../universalCSS/version.css">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <div class="top-row">
+        <a class="back-btn" href="../index.html">&larr; Back</a>
+        <div class="badge">Live Mid-Market Rates</div>
+      </div>
+      <h1>Currency Converter</h1>
+      <p>Real-time AUD &amp; international exchange rates with quick travel reference tables.</p>
+    </header>
+
+    <section class="converter-card" aria-label="Currency Converter">
+      <!-- Popular Aussie Travel / Trade Pairs -->
+      <div class="quick-bar" aria-label="Popular currencies">
+        <span class="quick-label">Popular:</span>
+        <div class="chip-group">
+          <button type="button" class="chip-btn" data-target="NZD">NZD</button>
+          <button type="button" class="chip-btn active" data-target="USD">USD</button>
+          <button type="button" class="chip-btn" data-target="GBP">GBP</button>
+          <button type="button" class="chip-btn" data-target="EUR">EUR</button>
+          <button type="button" class="chip-btn" data-target="JPY">JPY</button>
+          <button type="button" class="chip-btn" data-target="IDR">IDR (Bali)</button>
+          <button type="button" class="chip-btn" data-target="SGD">SGD</button>
+          <button type="button" class="chip-btn" data-target="THB">THB</button>
+        </div>
+      </div>
+
+      <div class="converter-grid">
+        <div class="input-group">
+          <div class="input-top">
+            <label for="from-amount">Amount</label>
+            <span id="from-code-badge" class="code-pill">AUD</span>
+          </div>
+          <div class="amount-row">
+            <span id="from-symbol" class="symbol"></span>
+            <input type="number" id="from-amount" value="100" min="0" step="any" inputmode="decimal" />
+          </div>
+          <select id="from-currency" aria-label="From currency"></select>
+        </div>
+
+        <button type="button" id="swap-btn" class="swap-btn" aria-label="Swap currencies" title="Swap currencies">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 16V4M7 4L3 8M7 4L11 8M17 8v12m0 0l4-4m-4 4l-4-4"/>
+          </svg>
+        </button>
+
+        <div class="input-group">
+          <div class="input-top">
+            <label for="to-amount">Converted To</label>
+            <span id="to-code-badge" class="code-pill">USD</span>
+          </div>
+          <div class="amount-row">
+            <span id="to-symbol" class="symbol"></span>
+            <input type="number" id="to-amount" min="0" step="any" inputmode="decimal" />
+          </div>
+          <select id="to-currency" aria-label="To currency"></select>
+        </div>
+      </div>
+
+      <div class="rate-status-bar">
+        <div>
+          <p id="unit-rate-text" class="unit-rate">1 AUD = — USD</p>
+          <span id="rate-timestamp" class="timestamp">Fetching live rates...</span>
+        </div>
+        <button type="button" id="refresh-btn" class="refresh-btn">Refresh Rates</button>
+      </div>
+
+      <div class="cheat-sheet">
+        <h2 id="cheat-sheet-title">Quick Reference: AUD to USD</h2>
+        <div id="cheat-sheet-grid" class="cheat-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <div class="app-version">v2612.01A</div>
+</body>
+</html>
