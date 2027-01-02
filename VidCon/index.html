@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aura ProMax | Video Stitcher and Converter</title>
+<!-- Created by Mark Livera 2026 -->
+<link rel="stylesheet" href="../universalCSS/version.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">&larr; Back</a>
+  <div class="brand">
+    <h1>Aura <span>ProMax</span></h1>
+    <p>Join video clips into one file, or convert a batch of them to MP4. Everything runs in your browser, so your videos are never uploaded.</p>
+  </div>
+  <div class="status" role="status"><i id="dot"></i><span id="statusText">Loading engine</span></div>
+</header>
+
+<main>
+  <section class="left">
+    <div id="dropZone" class="panel" tabindex="0" role="button">
+      <strong>Drop video clips here</strong>
+      <span>or click to choose files (MP4, MOV, WebM, MKV, AVI)</span>
+    </div>
+    <input type="file" id="fileInput" accept="video/*,.mkv,.avi,.mov" multiple hidden>
+    <div class="panel queue">
+      <div class="queue-head">
+        <h2>Your clips, in playing order</h2>
+        <button id="clearBtn" class="link">Clear all</button>
+      </div>
+      <ol id="queue"></ol>
+      <p id="empty">No clips yet. Add some, then use the arrows to set their order.</p>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <label>What to do
+      <select id="mode">
+        <option value="merge">Stitch clips into one video</option>
+        <option value="single">Convert each clip separately</option>
+      </select>
+    </label>
+    <label>Output shape and size
+      <select id="preset">
+        <option value="landscape">Landscape 16:9, 720p</option>
+        <option value="hd">Landscape 16:9, 1080p (slower)</option>
+        <option value="tiktok">Vertical 9:16, TikTok and Shorts</option>
+        <option value="discord">Small file for Discord, 480p</option>
+      </select>
+    </label>
+    <p id="help" class="hint"></p>
+    <label class="check"><input type="checkbox" id="mute"> Remove all sound</label>
+    <button id="startBtn" class="primary" disabled>Stitch video</button>
+    <button id="cancelBtn" hidden>Cancel</button>
+    <progress id="bar" max="1" value="0" hidden></progress>
+    <p id="message" class="hint" aria-live="polite"></p>
+    <ul id="results"></ul>
+    <details open class="about">
+      <summary>How it works</summary>
+      <ol>
+        <li>Add your clips and put them in order.</li>
+        <li>Choose to stitch or convert, and pick a size.</li>
+        <li>Press the button, then download your MP4.</li>
+      </ol>
+      <p>Different formats and sizes are matched automatically, with black bars where the shape differs. Long or large videos take a while and use a lot of memory, so short clips work best. An internet connection is needed to load the engine.</p>
+    </details>
+    <details>
+      <summary>Technical log</summary>
+      <pre id="log"></pre>
+    </details>
+  </aside>
+</main>
+<div class="app-version">v2701.01A</div>
+<script src="ffmpeg.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
