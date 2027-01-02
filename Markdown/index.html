@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Live Editor | Private Preview</title>
+    <!-- Created by Mark Livera 2026 -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../universalCSS/version.css">
+</head>
+<body>
+    <header>
+        <div class="brand">
+            <a class="btn btn-back" href="../">&larr; Back</a>
+            <span class="dot"></span>
+            <h1>MARK<span class="yellow">DOWN</span> <span class="blue">PRO</span></h1>
+        </div>
+        <div class="actions">
+            <button id="help-btn" class="btn btn-blue" type="button">HELP</button>
+            <button id="clear-btn" class="btn btn-red" type="button">CLEAR</button>
+            <button id="download-btn" class="btn btn-yellow" type="button">DOWNLOAD .MD</button>
+            <span class="badge">100% PRIVATE</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="pane editor-pane">
+            <div class="pane-title"><label for="markdown-input">Editor</label><span>Markdown Syntax</span></div>
+            <textarea id="markdown-input" placeholder="# Start typing your masterpiece..."></textarea>
+        </section>
+        <section class="pane">
+            <div class="pane-title">Live Rendering</div>
+            <div id="preview"></div>
+        </section>
+    </main>
+
+    <footer>
+        <span id="status">Ready</span>
+        <span>UTF-8 &nbsp; <span class="yellow">Draft Mode</span> &nbsp; <span class="version">v2701.01A</span></span>
+    </footer>
+
+    <dialog id="guide">
+        <h2>How to use</h2>
+        <p>Type Markdown in the editor and the formatted result appears in the preview. <strong>Download .MD</strong> saves it as a file, and <strong>Clear</strong> empties the editor.</p>
+        <h3>Basic syntax</h3>
+        <ul>
+            <li><code># Title</code> and <code>## Subtitle</code></li>
+            <li><code>**bold**</code> and <code>*italic*</code></li>
+            <li><code>- item</code> or <code>1. item</code> for lists</li>
+            <li><code>- [x] done</code> for a checklist</li>
+            <li><code>[text](https://example.com)</code> for links</li>
+            <li><code>&gt; quote</code></li>
+            <li><code>`code`</code>, or three backticks above and below a block</li>
+        </ul>
+        <h3>Keyboard</h3>
+        <p>Tab indents. Press Esc, then Tab, to move out of the editor.</p>
+        <h3>Your data</h3>
+        <p>Your draft saves in this browser and this tool doesn't upload it. Images linked from the web still load from their own sites. Clearing browser data deletes the draft, so download anything important.</p>
+        <form method="dialog"><button class="btn btn-yellow">CLOSE</button></form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked@18.4.5/lib/marked.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.3/dist/purify.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
